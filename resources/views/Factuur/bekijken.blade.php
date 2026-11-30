@@ -203,10 +203,7 @@
             Terug naar overzicht
         </a>
 
-        <button onclick="window.print()"
-                class="btn btn-print">
-            Factuur afdrukken / PDF
-        </button>
+       
 
     </div>
 
@@ -245,10 +242,7 @@
                     {{ $factuur->Email }}
                 </p>
 
-                <p>
-                    <strong>Telefoon:</strong>
-                    {{ $factuur->Telefoonnummer ?? 'Niet bekend' }}
-                </p>
+                
 
             </div>
 
