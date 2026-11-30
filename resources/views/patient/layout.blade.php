@@ -115,6 +115,15 @@
                         Mijn feedback
                     </span>
 
+                    <!-- Medewerkers -->
+                    <a href="{{ route('Medewerker.index') }}"
+                        class="nav-link {{ request()->routeIs('Medewerker.index') ? 'active' : '' }}"
+                        @if (request()->routeIs('Medewerker.index')) aria-current="page" @endif>
+                        <i class="fa-regular fa-user"></i>
+                        Medewerkers
+                    </a>
+
+
                 </nav>
             </div>
 

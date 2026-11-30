@@ -1,122 +1,111 @@
-<!DOCTYPE html>
-<html lang="nl">
+@extends('patient.layout')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Medewerkers | SmilePro</title>
-    <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
-    <!-- Verwijder deze CDN regel als je Tailwind al via Vite/app.css laadt -->
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
+@section('titel', 'Medewerkers')
 
-<body class="bg-gray-50 text-gray-800">
-    <!-- Flex-col op mobiel, flex-row op desktop -->
-    <div class="app-layout flex flex-col md:flex-row min-h-screen">
-        
-        <!-- Sidebar: volledige breedte op mobiel, vaste breedte op desktop -->
-        <aside class="sidebar w-full md:w-64 shrink-0">
-            <a class="brand block p-4" href="{{ url('/') }}">
-                Smile<span>Pro</span>
-            </a>
+@section('inhoud')
+    <style>
+        .medewerkers-overzicht { min-width: 0; color: #1f2937; }
+        .medewerkers-overzicht h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 24px; }
+        .medewerkers-overzicht .medewerkers-tabel { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; overflow-x: auto; }
+        .medewerkers-overzicht table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+        .medewerkers-overzicht th { background: #f3f4f6; color: #4b5563; font-weight: 600; }
+        .medewerkers-overzicht th, .medewerkers-overzicht td { padding: 14px 16px; border-bottom: 1px solid #e5e7eb; }
+        .medewerkers-overzicht tbody tr:last-child td { border-bottom: 0; }
+        .medewerkers-overzicht tbody tr:hover { background: #f9fafb; }
+        .medewerkers-overzicht .mobiel-label { display: none; }
+        .medewerkers-overzicht .medewerker-naam { font-weight: 600; color: #111827; }
+        .medewerkers-overzicht .medewerker-email { overflow-wrap: anywhere; }
+        .medewerkers-overzicht .lege-melding { padding: 20px; color: #4b5563; margin: 0; }
+        .medewerkers-overzicht .medewerkers-toast { position: fixed; bottom: 16px; right: 16px; z-index: 1000; max-width: calc(100% - 32px); background: white; padding: 16px; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 8px 24px #0002; }
+        .medewerkers-overzicht .medewerkers-toast p { margin: 6px 0 0; font-size: 14px; color: #4b5563; }
+        .medewerkers-overzicht .medewerkers-dialog { position: fixed; inset: 0; margin: auto; width: min(384px, calc(100% - 32px)); height: fit-content; box-sizing: border-box; background: white; color: #1f2937; border: 0; border-radius: 12px; padding: 24px; box-shadow: 0 12px 32px #0003; }
+        .medewerkers-overzicht .medewerkers-dialog::backdrop { background: #0008; }
+        .medewerkers-overzicht .medewerkers-dialog h2 { font-size: 18px; margin: 0 0 8px; }
+        .medewerkers-overzicht .medewerkers-dialog p { color: #4b5563; margin: 0 0 16px; }
+        .medewerkers-overzicht .medewerkers-dialog form { text-align: right; }
+        .medewerkers-overzicht .medewerkers-dialog button { background: #0f766e; color: white; padding: 9px 16px; border: 0; border-radius: 8px; font: inherit; cursor: pointer; }
+        .medewerkers-overzicht .medewerkers-dialog button:hover { background: #115e59; }
+        @media (max-width: 767px) {
+            .medewerkers-overzicht .medewerkers-tabel { background: transparent; border: 0; overflow: visible; }
+            .medewerkers-overzicht table, .medewerkers-overzicht tbody { display: block; width: 100%; }
+            .medewerkers-overzicht thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+            .medewerkers-overzicht tbody tr { display: block; background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; box-shadow: 0 2px 6px #00000008; }
+            .medewerkers-overzicht tbody td { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; }
+            .medewerkers-overzicht tbody td:last-child { border-bottom: 0; }
+            .medewerkers-overzicht tbody tr:last-child td:not(:last-child) { border-bottom: 1px solid #e5e7eb; }
+            .medewerkers-overzicht .mobiel-label { display: inline; font-weight: 600; color: #6b7280; flex-shrink: 0; }
+            .medewerkers-overzicht td > span:last-child { min-width: 0; overflow-wrap: anywhere; text-align: right; }
+        }
+    </style>
 
-            <!-- Navigatie: horizontaal/flex op mobiel, onder elkaar op desktop -->
-            <nav class="sidebar-nav flex flex-row md:flex-col overflow-x-auto gap-2 p-2 md:p-4" aria-label="Hoofdnavigatie">
-                <a class="whitespace-nowrap px-3 py-2 rounded" href="{{ route('dashboard') }}">Dashboard</a>
-                <a class="whitespace-nowrap px-3 py-2 rounded" href="{{ url('/agenda') }}">Agenda</a>
-                <a class="whitespace-nowrap px-3 py-2 rounded" href="{{ route('patienten.index') }}">Patiënten</a>
-                <a class="whitespace-nowrap px-3 py-2 rounded" href="{{ url('/behandelingen') }}">Behandelingen</a>
-                <a class="whitespace-nowrap px-3 py-2 rounded" href="{{ route('Medewerker.index') }}" aria-current="page">Medewerker</a>
-            </nav>
-        </aside>
+    <section class="medewerkers-overzicht">
+        <header>
+            <h1>Medewerkers overzicht</h1>
+        </header>
 
-        <main class="dashboard flex-1 p-4 md:p-8">
-            <header class="dashboard-header mb-6">
-                <h1 class="text-2xl font-bold">Medewerkers overzicht</h1>
-            </header>
-
-            <div class="patienten-tabel">
-                <!-- Op mobiel (block) worden rijen kaartjes; vanaf 'md' (table) weer een echte tabel -->
-                <table class="w-full text-left border-collapse block md:table" aria-label="Geregistreerde medewerkers">
-                    
-                    <!-- Tabelkoppen verbergen op mobiel (hidden), tonen op desktop (md:table-header-group) -->
-                    <thead class="hidden md:table-header-group bg-gray-100 border-b border-gray-200">
+        <div class="medewerkers-tabel">
+            <table aria-label="Geregistreerde medewerkers">
+                <thead>
+                    <tr>
+                        <th scope="col">Naam</th>
+                        <th scope="col">Functie</th>
+                        <th scope="col">E-mailadres</th>
+                        <th scope="col">Beschikbaarheid</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($medewerkers as $medewerker)
                         <tr>
-                            <th scope="col" class="py-3 px-4 font-semibold text-sm text-gray-600">Naam</th>
-                            <th scope="col" class="py-3 px-4 font-semibold text-sm text-gray-600">Functie</th>
-                            <th scope="col" class="py-3 px-4 font-semibold text-sm text-gray-600">E-mailadres</th>
-                            <th scope="col" class="py-3 px-4 font-semibold text-sm text-gray-600">Beschikbaarheid</th>
+                            <td>
+                                <span class="mobiel-label" aria-hidden="true">Naam:</span>
+                                <span class="medewerker-naam">{{ $medewerker->Naam }}</span>
+                            </td>
+                            <td>
+                                <span class="mobiel-label" aria-hidden="true">Functie:</span>
+                                <span>{{ $medewerker->Functie }}</span>
+                            </td>
+                            <td>
+                                <span class="mobiel-label" aria-hidden="true">E-mailadres:</span>
+                                <span class="medewerker-email">{{ $medewerker->Email }}</span>
+                            </td>
+                            <td>
+                                <span class="mobiel-label" aria-hidden="true">Beschikbaarheid:</span>
+                                <span>{{ $medewerker->Beschikbaarheid }}</span>
+                            </td>
                         </tr>
-                    </thead>
+                    @endforeach
+                </tbody>
+            </table>
 
-                    <tbody class="block md:table-row-group space-y-4 md:space-y-0">
-                        @foreach ($medewerkers as $medewerker)
-                            <!-- Elke rij is een wit kaartje met schaduw op mobiel, en een normale rij op desktop -->
-                            <tr class="block md:table-row bg-white md:bg-transparent p-4 md:p-0 rounded-lg shadow-sm md:shadow-none border border-gray-200 md:border-0 md:border-b hover:bg-gray-50 transition">
-                                
-                                <!-- Elke cel is op mobiel een flex-rij (label links, waarde rechts) -->
-                                <td class="flex justify-between items-center py-2 md:py-3 md:px-4 border-b border-gray-100 md:border-none md:table-cell">
-                                    <span class="font-semibold text-gray-500 text-sm md:hidden">Naam:</span>
-                                    <span class="font-medium text-gray-900">{{ $medewerker->Naam }}</span>
-                                </td>
-
-                                <td class="flex justify-between items-center py-2 md:py-3 md:px-4 border-b border-gray-100 md:border-none md:table-cell">
-                                    <span class="font-semibold text-gray-500 text-sm md:hidden">Functie:</span>
-                                    <span>{{ $medewerker->Functie }}</span>
-                                </td>
-
-                                <td class="flex justify-between items-center py-2 md:py-3 md:px-4 border-b border-gray-100 md:border-none md:table-cell">
-                                    <span class="font-semibold text-gray-500 text-sm md:hidden">E-mailadres:</span>
-                                    <span class="break-all text-right md:text-left">{{ $medewerker->Email }}</span>
-                                </td>
-
-                                <td class="flex justify-between items-center pt-2 md:py-3 md:px-4 md:table-cell">
-                                    <span class="font-semibold text-gray-500 text-sm md:hidden">Beschikbaarheid:</span>
-                                    <span>{{ $medewerker->Beschikbaarheid }}</span>
-                                </td>
-                                
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-
-                @if ($medewerkers->isEmpty())
-                    <p class="mt-4 text-gray-600">Er zijn geen medewerkers gevonden.</p>
-                @endif
-            </div>
-        </main>
-    </div>
-
-    @if ($medewerkers->isEmpty())
-        <div class="medewerkers-toast fixed bottom-4 right-4 bg-white p-4 rounded-lg shadow-lg border border-gray-200">
-            <strong class="block text-gray-900">Medewerkers overzicht</strong>
-            <p class="text-sm text-gray-600">Er zijn geen medewerkers gevonden.</p>
+            @if ($medewerkers->isEmpty())
+                <p class="lege-melding">Er zijn geen medewerkers gevonden.</p>
+            @endif
         </div>
 
-        <dialog id="medewerkers-melding"
-                class="patienten-dialog rounded-lg p-6 shadow-xl backdrop:bg-black/50 max-w-sm w-full"
-                aria-labelledby="melding-titel">
+        @if ($medewerkers->isEmpty())
+            <div class="medewerkers-toast" role="status">
+                <strong>Medewerkers overzicht</strong>
+                <p>Er zijn geen medewerkers gevonden.</p>
+            </div>
 
-            <h2 id="melding-titel" class="text-lg font-bold mb-2">Medewerkers overzicht</h2>
-            <p class="text-gray-600 mb-4">Er zijn geen medewerkers gevonden.</p>
+            <dialog id="medewerkers-melding" class="medewerkers-dialog" aria-labelledby="medewerkers-melding-titel">
+                <h2 id="medewerkers-melding-titel">Medewerkers overzicht</h2>
+                <p>Er zijn geen medewerkers gevonden.</p>
+                <form method="dialog">
+                    <button type="submit" autofocus>Sluiten</button>
+                </form>
+            </dialog>
 
-            <form method="dialog" class="text-right">
-                <button type="submit" autofocus class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Sluiten</button>
-            </form>
-        </dialog>
-
-        <script>
-            const melding = document.getElementById('medewerkers-melding');
-
-            melding.showModal();
-
-            setTimeout(() => {
-                if (melding.open) {
-                    melding.close();
-                }
-            }, 3000);
-        </script>
-    @endif
-
-</body>
-</html>
+            <script>
+                (() => {
+                    const melding = document.getElementById('medewerkers-melding');
+                    if (!melding || typeof melding.showModal !== 'function') return;
+                    melding.showModal();
+                    setTimeout(() => {
+                        if (melding.open) melding.close();
+                    }, 3000);
+                })();
+            </script>
+        @endif
+    </section>
+@endsection
