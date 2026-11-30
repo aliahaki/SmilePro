@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -9,27 +8,24 @@ return new class extends Migration
     public function up(): void
     {
         DB::unprepared("
+            DROP PROCEDURE IF EXISTS sp_FactuurOverzicht
+        ");
+
+        DB::unprepared("
             CREATE PROCEDURE sp_FactuurOverzicht()
             BEGIN
                 SELECT
                     f.Id,
                     f.Factuurnummer,
-                    f.PatientId,
                     CONCAT(p.Voornaam, ' ', p.Achternaam) AS PatientNaam,
                     f.AfspraakId,
                     f.Factuurdatum,
                     f.Vervaldatum,
-                    f.totaalbedrag,
+                    f.totaalbedrag
 
-                    CASE
-                        WHEN CURDATE() > f.Vervaldatum
-                            THEN 'Verlopen'
-                        ELSE 'Openstaand'
-                    END AS Status
+                FROM Factuur AS f
 
-                FROM Factuur f
-
-                INNER JOIN Patient p
+                INNER JOIN Patient AS p
                     ON f.PatientId = p.Id
 
                 WHERE f.Isactief = 1
@@ -41,8 +37,8 @@ return new class extends Migration
 
     public function down(): void
     {
-        DB::unprepared(
-            'DROP PROCEDURE IF EXISTS sp_FactuurOverzicht'
-        );
+        DB::unprepared("
+            DROP PROCEDURE IF EXISTS sp_FactuurOverzicht
+        ");
     }
 };

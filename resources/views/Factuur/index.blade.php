@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="nl">
 
@@ -60,7 +61,7 @@
         </aside>
 
         <!-- Hoofdinhoud -->
-        <main class="dashboard flex-1 p-4 md:p-8">
+        <main class="dashboard flex-1 min-w-0 p-4 md:p-8">
 
             <!-- Header -->
             <header class="dashboard-header mb-6">
@@ -75,8 +76,26 @@
 
             </header>
 
+            <!-- Foutmelding -->
+            @if (session('error'))
+
+                <div role="alert"
+                     class="mb-6 p-4 rounded-lg border border-red-200 bg-red-50 text-red-700">
+
+                    <p class="font-semibold">
+                        Factuur niet beschikbaar
+                    </p>
+
+                    <p class="mt-1 text-sm">
+                        {{ session('error') }}
+                    </p>
+
+                </div>
+
+            @endif
+
             <!-- Facturen overzicht -->
-            <div class="patienten-tabel">
+            <div class="patienten-tabel overflow-x-auto">
 
                 <table class="w-full text-left border-collapse block md:table"
                        aria-label="Facturen overzicht">
@@ -110,8 +129,9 @@
                                 Totaalbedrag
                             </th>
 
+
                             <th scope="col" class="py-3 px-4 font-semibold text-sm text-gray-600">
-                                Status
+                                Acties
                             </th>
 
                         </tr>
@@ -146,7 +166,7 @@
                                     </span>
 
                                     <span>
-                                        {{ $factuur->PatientNaam }}
+                                        {{ $factuur->PatientNaam  }}
                                     </span>
 
                                 </td>
@@ -171,7 +191,7 @@
                                         Factuurdatum:
                                     </span>
 
-                                    <span>
+                                    <span class="whitespace-nowrap">
                                         {{ \Carbon\Carbon::parse($factuur->Factuurdatum)->format('d-m-Y') }}
                                     </span>
 
@@ -184,7 +204,7 @@
                                         Vervaldatum:
                                     </span>
 
-                                    <span>
+                                    <span class="whitespace-nowrap">
                                         {{ \Carbon\Carbon::parse($factuur->Vervaldatum)->format('d-m-Y') }}
                                     </span>
 
@@ -197,38 +217,46 @@
                                         Totaalbedrag:
                                     </span>
 
-                                    <span class="font-medium text-gray-900">
+                                    <span class="font-medium text-gray-900 whitespace-nowrap">
                                         € {{ number_format($factuur->totaalbedrag, 2, ',', '.') }}
                                     </span>
 
                                 </td>
 
-                                <!-- Status -->
-                                <td class="flex justify-between items-center pt-2 md:py-3 md:px-4 md:table-cell">
+                                
+                                </td>
+
+                                <!-- Acties -->
+                                <td class="flex justify-between items-center py-3 md:px-4 md:table-cell">
 
                                     <span class="font-semibold text-gray-500 text-sm md:hidden">
-                                        Status:
+                                        Acties:
                                     </span>
 
-                                    @if ($factuur->Status === 'Betaald')
+                                    <a href="{{ route('facturen.bekijken', $factuur->Id) }}"
+                                       class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-teal-100 hover:bg-teal-200 text-teal-800 rounded-lg text-sm font-medium transition whitespace-nowrap">
 
-                                        <span class="px-3 py-1 rounded-full text-sm bg-green-100 text-green-700">
-                                            Betaald
-                                        </span>
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                             class="h-4 w-4"
+                                             fill="none"
+                                             viewBox="0 0 24 24"
+                                             stroke="currentColor"
+                                             stroke-width="2"
+                                             aria-hidden="true">
 
-                                    @elseif ($factuur->Status === 'Openstaand')
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
 
-                                        <span class="px-3 py-1 rounded-full text-sm bg-yellow-100 text-yellow-700">
-                                            Openstaand
-                                        </span>
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
 
-                                    @else
+                                        </svg>
 
-                                        <span class="px-3 py-1 rounded-full text-sm bg-red-100 text-red-700">
-                                            Verlopen
-                                        </span>
+                                        Bekijk factuur
 
-                                    @endif
+                                    </a>
 
                                 </td>
 
@@ -236,10 +264,35 @@
 
                         @empty
 
+                            <!-- Geen facturen gevonden -->
                             <tr class="bg-white">
 
-                                <td colspan="7" class="p-4 text-gray-600">
-                                    Er zijn geen facturen gevonden.
+                                <td colspan="8" class="p-10 text-center text-gray-600">
+
+                                    <div class="flex flex-col items-center gap-3">
+
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                             class="h-12 w-12 text-gray-400"
+                                             fill="none"
+                                             viewBox="0 0 24 24"
+                                             stroke="currentColor"
+                                             stroke-width="1.5"
+                                             aria-hidden="true">
+
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  d="M9 12h6m-6 4h6M7 3h7l5 5v13H7a2 2 0 01-2-2V5a2 2 0 012-2z" />
+
+                                        </svg>
+
+                                        
+
+                                        <p class="text-sm text-gray-500">
+                                            Er zijn momenteel geen facturen beschikbaar.
+                                        </p>
+
+                                    </div>
+
                                 </td>
 
                             </tr>
@@ -250,7 +303,6 @@
 
                 </table>
 
-                
             </div>
 
         </main>
@@ -258,4 +310,5 @@
     </div>
 
 </body>
+
 </html>
