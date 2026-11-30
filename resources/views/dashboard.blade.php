@@ -52,6 +52,14 @@
                         Bekijk behandelingen <span aria-hidden="true">→</span>
                     </a>
                 </section>
+
+                <section class="dashboard-card">
+                    <h2>Medewerkers</h2>
+                    <p>Bekijk het overzicht van onze medewerkers.</p>
+                    <a class="card-link" href="{{ route('Medewerker.index') }}">
+                        Bekijk Medewerkers <span aria-hidden="true">→</span>
+                    </a>
+                </section>
             </div>
         </main>
     </div>
