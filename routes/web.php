@@ -5,6 +5,7 @@ use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\MedewerkerController;
+use App\Http\Controllers\FactuurController;
 
 
 // Homepagina van SmilePro
@@ -14,6 +15,11 @@ Route::view('/dashboard', 'dashboard')->name('dashboard');
 
 Route::get('/patienten', [PatientController::class, 'index'])
     ->name('patienten.index');
+
+
+
+Route::get('/facturen', [FactuurController::class, 'index'])
+    ->name('facturen.index');
 
 Route::get('/medewerkers', [MedewerkerController::class, 'index'])
     ->name('Medewerker.index');
