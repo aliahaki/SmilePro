@@ -89,6 +89,7 @@
                         Mijn gegevens
                     </a>
 
+
                     <!-- Functies voor volgende sprints -->
                     <span class="nav-link nav-placeholder">
                         <i class="fa-regular fa-calendar"></i>
@@ -102,7 +103,9 @@
 
                     <span class="nav-link nav-placeholder">
                         <i class="fa-regular fa-file-lines"></i>
-                        Mijn facturen
+                        
+                        <a class="whitespace-nowrap px-3 py-2 rounded bg-blue-100 text-blue-700" href="{{ route('facturen.index') }}" aria-current="page"> Facturen
+                        </a>
                     </span>
 
                     <span class="nav-link nav-placeholder">
