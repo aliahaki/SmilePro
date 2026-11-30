@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 
 class FactuurController extends Controller
 {
-    //
+    //index
     public function index()
     {
         $index = new Index;
@@ -17,6 +17,7 @@ class FactuurController extends Controller
         return $index->Index();
     }
 
+    // Beekijken sturen naar 
     public function bekijken($id)
     {
         $bekijken = new Bekijken;

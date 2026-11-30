@@ -1,5 +1,13 @@
 USE smilepro;
 
+-- Unhappyscenario gebruiken
+
+-- DELETE FROM Factuur;
+-- DELETE FROM Afspraak;
+-- DELETE FROM Behandeling;
+-- DELETE FROM Medewerker;
+-- DELETE FROM Praktijkmanagment;
+
 START TRANSACTION;
 
 -- --------------------------------------

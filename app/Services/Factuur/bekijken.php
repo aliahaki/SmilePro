@@ -27,7 +27,7 @@ class Bekijken
         } catch (QueryException | PDOException $e) {
 
             report($e);
-
+            // foout als database offline
             return redirect()
                 ->route('facturen.index')
                 ->with(
