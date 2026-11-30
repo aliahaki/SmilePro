@@ -5,104 +5,467 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Medewerkers | SmilePro</title>
+
     <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
-    <!-- Verwijder deze CDN regel als je Tailwind al via Vite/app.css laadt -->
-    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --dark: #1b1b18;
+            --background: #FDFDFC;
+            --pink: #F3BEC7;
+            --border: #e3e3e0;
+            --text: #1b1b18;
+            --muted: #706f6c;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: "Instrument Sans", Arial, sans-serif;
+        }
+
+        .app-layout {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigatie */
+        .sidebar {
+            width: 100%;
+            flex-shrink: 0;
+            background: var(--dark);
+            color: white;
+            padding: 20px;
+        }
+
+        .brand {
+            display: inline-block;
+            text-decoration: none;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: white;
+            padding: 8px 12px 18px;
+        }
+
+        .brand span {
+            color: var(--pink);
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: row;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 5px 0;
+        }
+
+        .sidebar-nav a {
+            display: block;
+            padding: 11px 16px;
+            border-radius: 7px;
+            color: #e3e3e0;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: .2s ease;
+        }
+
+        .sidebar-nav a:hover {
+            background: #33332f;
+            color: var(--pink);
+        }
+
+        .sidebar-nav a[aria-current="page"] {
+            background: var(--pink);
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        /* Hoofdinhoud */
+        .dashboard {
+            flex: 1;
+            padding: 25px 18px;
+            min-width: 0;
+        }
+
+        .dashboard-header {
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+        }
+
+        .dashboard-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark);
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+
+        /* Tabel */
+        .patienten-tabel {
+            width: 100%;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        thead {
+            background: var(--dark);
+            color: white;
+        }
+
+        th {
+            padding: 17px 20px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: .3px;
+        }
+
+        td {
+            padding: 18px 20px;
+            font-size: 14px;
+            color: var(--text);
+            border-bottom: 1px solid var(--border);
+        }
+
+        tbody tr {
+            transition: background .2s ease;
+        }
+
+        tbody tr:hover {
+            background: #fff2f2;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .medewerker-naam {
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .beschikbaarheid {
+            display: inline-block;
+            background: #fff2f2;
+            color: var(--dark);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Geen medewerkers */
+        .empty-message {
+            padding: 25px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .medewerkers-toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--pink);
+            padding: 18px 22px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+            z-index: 10;
+        }
+
+        .patienten-dialog {
+            border: none;
+            border-radius: 12px;
+            padding: 28px;
+            max-width: 400px;
+            width: calc(100% - 32px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, .2);
+            color: var(--dark);
+        }
+
+        .patienten-dialog::backdrop {
+            background: rgba(0, 0, 0, .5);
+        }
+
+        .dialog-button {
+            background: var(--dark);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        .dialog-button:hover {
+            background: #393934;
+        }
+
+        /* Desktop */
+        @media (min-width: 768px) {
+            .app-layout {
+                flex-direction: row;
+            }
+
+            .sidebar {
+                width: 250px;
+                min-height: 100vh;
+                padding: 25px 18px;
+            }
+
+            .brand {
+                margin-bottom: 25px;
+            }
+
+            .sidebar-nav {
+                flex-direction: column;
+                overflow: visible;
+            }
+
+            .sidebar-nav a {
+                width: 100%;
+            }
+
+            .dashboard {
+                padding: 45px;
+            }
+
+            .dashboard-header h1 {
+                font-size: 32px;
+            }
+        }
+
+        /* Mobiel */
+        @media (max-width: 767px) {
+            .sidebar {
+                padding: 12px 16px;
+            }
+
+            .brand {
+                font-size: 24px;
+                padding: 5px 8px 12px;
+            }
+
+            .sidebar-nav {
+                margin-top: 5px;
+            }
+
+            .dashboard {
+                padding: 25px 15px;
+            }
+
+            .dashboard-header h1 {
+                font-size: 24px;
+            }
+
+            .patienten-tabel {
+                background: transparent;
+                border: none;
+                overflow: visible;
+            }
+
+            table,
+            tbody {
+                display: block;
+                width: 100%;
+            }
+
+            thead {
+                display: none;
+            }
+
+            tbody tr {
+                display: block;
+                background: white;
+                border: 1px solid var(--border);
+                border-radius: 9px;
+                padding: 12px 16px;
+                margin-bottom: 15px;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, .04);
+            }
+
+            tbody tr:hover {
+                background: white;
+            }
+
+            td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                padding: 12px 0;
+                border-bottom: 1px solid var(--border);
+                font-size: 13px;
+                text-align: right;
+                overflow-wrap: anywhere;
+            }
+
+            td:last-child {
+                border-bottom: none;
+            }
+
+            td::before {
+                content: attr(data-label);
+                font-weight: 700;
+                color: var(--muted);
+                text-align: left;
+                flex-shrink: 0;
+            }
+
+            .beschikbaarheid {
+                font-size: 11px;
+            }
+        }
+    </style>
 </head>
 
-<body class="bg-gray-50 text-gray-800">
-    <!-- Flex-col op mobiel, flex-row op desktop -->
-    <div class="app-layout flex flex-col md:flex-row min-h-screen">
-        
-        <!-- Sidebar: volledige breedte op mobiel, vaste breedte op desktop -->
-        <aside class="sidebar w-full md:w-64 shrink-0">
-            <a class="brand block p-4" href="{{ url('/') }}">
-                Smile<span>Pro</span>
+<body>
+
+    <div class="app-layout">
+
+        <!-- Navigatiebalk -->
+        <aside class="sidebar">
+
+            <a href="{{ route('home') }}" class="brand">
+                <span class="brand-icon">
+                    <i class="fa-solid fa-tooth"></i>
+                </span>
+                <span>Smile<span>Pro</span></span>
             </a>
 
-            <!-- Navigatie: horizontaal/flex op mobiel, onder elkaar op desktop -->
-            <nav class="sidebar-nav flex flex-row md:flex-col overflow-x-auto gap-2 p-2 md:p-4" aria-label="Hoofdnavigatie">
-                <a class="whitespace-nowrap px-3 py-2 rounded" href="{{ route('dashboard') }}">Dashboard</a>
-                <a class="whitespace-nowrap px-3 py-2 rounded" href="{{ url('/agenda') }}">Agenda</a>
-                <a class="whitespace-nowrap px-3 py-2 rounded" href="{{ route('patienten.index') }}">Patiënten</a>
-                <a class="whitespace-nowrap px-3 py-2 rounded" href="{{ url('/behandelingen') }}">Behandelingen</a>
-                <a class="whitespace-nowrap px-3 py-2 rounded" href="{{ route('Medewerker.index') }}" aria-current="page">Medewerker</a>
+            <nav class="sidebar-nav" aria-label="Hoofdnavigatie">
+
+                <a href="{{ route('dashboard') }}">
+                    Dashboard
+                </a>
+
+                <a href="{{ url('/agenda') }}">
+                    Agenda
+                </a>
+
+                <a href="{{ route('patienten.index') }}">
+                    Patiënten
+                </a>
+
+                <a href="{{ url('/behandelingen') }}">
+                    Behandelingen
+                </a>
+
+                <a href="{{ route('Medewerker.index') }}" aria-current="page">
+                    Medewerker
+                </a>
+
             </nav>
+
         </aside>
 
-        <main class="dashboard flex-1 p-4 md:p-8">
-            <header class="dashboard-header mb-6">
-                <h1 class="text-2xl font-bold">Medewerkers overzicht</h1>
+        <!-- Hoofdinhoud -->
+        <main class="dashboard">
+
+            <header class="dashboard-header">
+                <h1>Medewerkers overzicht</h1>
             </header>
 
             <div class="patienten-tabel">
-                <!-- Op mobiel (block) worden rijen kaartjes; vanaf 'md' (table) weer een echte tabel -->
-                <table class="w-full text-left border-collapse block md:table" aria-label="Geregistreerde medewerkers">
-                    
-                    <!-- Tabelkoppen verbergen op mobiel (hidden), tonen op desktop (md:table-header-group) -->
-                    <thead class="hidden md:table-header-group bg-gray-100 border-b border-gray-200">
+
+                <table aria-label="Geregistreerde medewerkers">
+
+                    <thead>
                         <tr>
-                            <th scope="col" class="py-3 px-4 font-semibold text-sm text-gray-600">Naam</th>
-                            <th scope="col" class="py-3 px-4 font-semibold text-sm text-gray-600">Functie</th>
-                            <th scope="col" class="py-3 px-4 font-semibold text-sm text-gray-600">E-mailadres</th>
-                            <th scope="col" class="py-3 px-4 font-semibold text-sm text-gray-600">Beschikbaarheid</th>
+                            <th>Naam</th>
+                            <th>Functie</th>
+                            <th>E-mailadres</th>
+                            <th>Beschikbaarheid</th>
                         </tr>
                     </thead>
 
-                    <tbody class="block md:table-row-group space-y-4 md:space-y-0">
+                    <tbody>
+
                         @foreach ($medewerkers as $medewerker)
-                            <!-- Elke rij is een wit kaartje met schaduw op mobiel, en een normale rij op desktop -->
-                            <tr class="block md:table-row bg-white md:bg-transparent p-4 md:p-0 rounded-lg shadow-sm md:shadow-none border border-gray-200 md:border-0 md:border-b hover:bg-gray-50 transition">
-                                
-                                <!-- Elke cel is op mobiel een flex-rij (label links, waarde rechts) -->
-                                <td class="flex justify-between items-center py-2 md:py-3 md:px-4 border-b border-gray-100 md:border-none md:table-cell">
-                                    <span class="font-semibold text-gray-500 text-sm md:hidden">Naam:</span>
-                                    <span class="font-medium text-gray-900">{{ $medewerker->Naam }}</span>
+
+                            <tr>
+
+                                <td data-label="Naam:">
+                                    <span class="medewerker-naam">
+                                        {{ $medewerker->Naam }}
+                                    </span>
                                 </td>
 
-                                <td class="flex justify-between items-center py-2 md:py-3 md:px-4 border-b border-gray-100 md:border-none md:table-cell">
-                                    <span class="font-semibold text-gray-500 text-sm md:hidden">Functie:</span>
-                                    <span>{{ $medewerker->Functie }}</span>
+                                <td data-label="Functie:">
+                                    {{ $medewerker->Functie }}
                                 </td>
 
-                                <td class="flex justify-between items-center py-2 md:py-3 md:px-4 border-b border-gray-100 md:border-none md:table-cell">
-                                    <span class="font-semibold text-gray-500 text-sm md:hidden">E-mailadres:</span>
-                                    <span class="break-all text-right md:text-left">{{ $medewerker->Email }}</span>
+                                <td data-label="E-mailadres:">
+                                    {{ $medewerker->Email }}
                                 </td>
 
-                                <td class="flex justify-between items-center pt-2 md:py-3 md:px-4 md:table-cell">
-                                    <span class="font-semibold text-gray-500 text-sm md:hidden">Beschikbaarheid:</span>
-                                    <span>{{ $medewerker->Beschikbaarheid }}</span>
+                                <td data-label="Beschikbaarheid:">
+                                    <span class="beschikbaarheid">
+                                        {{ $medewerker->Beschikbaarheid }}
+                                    </span>
                                 </td>
-                                
+
                             </tr>
+
                         @endforeach
+
                     </tbody>
+
                 </table>
 
                 @if ($medewerkers->isEmpty())
-                    <p class="mt-4 text-gray-600">Er zijn geen medewerkers gevonden.</p>
+                    <p class="empty-message">
+                        Er zijn geen medewerkers gevonden.
+                    </p>
                 @endif
+
             </div>
+
         </main>
+
     </div>
 
+    <!-- Melding bij lege medewerkerslijst -->
     @if ($medewerkers->isEmpty())
-        <div class="medewerkers-toast fixed bottom-4 right-4 bg-white p-4 rounded-lg shadow-lg border border-gray-200">
-            <strong class="block text-gray-900">Medewerkers overzicht</strong>
-            <p class="text-sm text-gray-600">Er zijn geen medewerkers gevonden.</p>
+
+        <div class="medewerkers-toast">
+            <strong>Medewerkers overzicht</strong>
+            <p>Er zijn geen medewerkers gevonden.</p>
         </div>
 
-        <dialog id="medewerkers-melding"
-                class="patienten-dialog rounded-lg p-6 shadow-xl backdrop:bg-black/50 max-w-sm w-full"
-                aria-labelledby="melding-titel">
+        <dialog id="medewerkers-melding" class="patienten-dialog">
 
-            <h2 id="melding-titel" class="text-lg font-bold mb-2">Medewerkers overzicht</h2>
-            <p class="text-gray-600 mb-4">Er zijn geen medewerkers gevonden.</p>
+            <h2 style="font-size:20px; font-weight:700; margin-bottom:10px;">
+                Medewerkers overzicht
+            </h2>
 
-            <form method="dialog" class="text-right">
-                <button type="submit" autofocus class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Sluiten</button>
+            <p style="margin-bottom:20px; color:#706f6c;">
+                Er zijn geen medewerkers gevonden.
+            </p>
+
+            <form method="dialog" style="text-align:right;">
+                <button type="submit" class="dialog-button">
+                    Sluiten
+                </button>
             </form>
+
         </dialog>
 
         <script>
@@ -116,7 +479,9 @@
                 }
             }, 3000);
         </script>
+
     @endif
 
 </body>
+
 </html>
