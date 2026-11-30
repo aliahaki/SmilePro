@@ -17,4 +17,12 @@ class FactuurModel extends Model
     {
         return DB::select('CALL sp_FactuurOverzicht()');
     }
+
+    public static function factuurBekijken($id)
+    {
+        return DB::select(
+            'CALL sp_FactuurBekijken(?)',
+            [$id]
+        );
+    }
 }

@@ -16,7 +16,8 @@ Route::view('/dashboard', 'dashboard')->name('dashboard');
 Route::get('/patienten', [PatientController::class, 'index'])
     ->name('patienten.index');
 
-
+Route::get('/facturen/{id}', [FactuurController::class, 'bekijken'])
+    ->name('facturen.bekijken');
 
 Route::get('/facturen', [FactuurController::class, 'index'])
     ->name('facturen.index');
