@@ -1,0 +1,318 @@
+.portal-list-page {
+    width: min(calc(100% - 48px), 900px);
+    margin: 0 auto;
+    padding: 46px 0 70px;
+}
+
+.portal-list-page .details-heading h1,
+.agenda-page .details-heading h1 {
+    margin: 12px 0;
+    color: var(--navy);
+    font-size: 35px;
+    font-weight: 600;
+    letter-spacing: -1.5px;
+}
+
+.portal-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--white);
+    box-shadow: 0 10px 24px #153d5109;
+}
+
+.portal-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.portal-table th,
+.portal-table td {
+    padding: 14px 18px;
+    text-align: left;
+}
+
+.portal-table th {
+    background: #edf5f8;
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.portal-table td {
+    border-top: 1px solid var(--border);
+    color: var(--text);
+    font-size: 12px;
+}
+
+.portal-empty-state {
+    margin: 0;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.patienten-dialog,
+.behandelingen-dialog,
+.agenda-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(24rem, calc(100% - 2rem));
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--white);
+    color: var(--text);
+    box-shadow: 0 12px 36px #0e395033;
+}
+
+.patienten-dialog::backdrop,
+.behandelingen-dialog::backdrop,
+.agenda-dialog::backdrop {
+    background: #0b304d73;
+}
+
+.patienten-dialog h2,
+.behandelingen-dialog h2,
+.agenda-dialog h2 {
+    margin: 0 0 0.5rem;
+    color: var(--navy);
+}
+
+.patienten-dialog button,
+.behandelingen-dialog button,
+.agenda-dialog button {
+    padding: 0.65rem 1rem;
+    border: 0;
+    border-radius: 8px;
+    background: var(--mint);
+    color: var(--navy);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.agenda-page {
+    width: min(calc(100% - 48px), 1100px);
+    margin: 0 auto;
+    padding: 46px 0 70px;
+}
+
+.agenda-panel {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--white);
+    box-shadow: 0 10px 24px #153d5109;
+}
+
+.agenda-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.agenda-toolbar h2,
+.agenda-day-panel h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.agenda-month-navigation,
+.agenda-date-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.agenda-month-navigation a,
+.agenda-date-form input,
+.agenda-date-form button {
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--navy);
+    font: inherit;
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.agenda-month-navigation a:hover {
+    background: #edf5f8;
+}
+
+.agenda-date-form label {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.agenda-date-form button {
+    border-color: var(--mint);
+    background: var(--mint);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.agenda-month-scroll {
+    overflow-x: auto;
+}
+
+.agenda-month {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(100px, 1fr));
+    min-width: 700px;
+}
+
+.agenda-weekday {
+    padding: 10px 8px;
+    background: #edf5f8;
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.agenda-month-empty,
+.agenda-month-day {
+    min-height: 110px;
+    padding: 8px;
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+}
+
+.agenda-month > :nth-child(7n) {
+    border-right: 0;
+}
+
+.agenda-day-number {
+    display: inline-grid;
+    place-items: center;
+    min-width: 28px;
+    min-height: 28px;
+    border-radius: 50%;
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.agenda-day-number[aria-current="date"] {
+    background: var(--mint);
+    color: var(--navy);
+}
+
+.agenda-month-appointment {
+    display: grid;
+    gap: 2px;
+    margin-top: 5px;
+    padding: 6px;
+    border-left: 3px solid var(--blue);
+    border-radius: 5px;
+    background: #edf7fb;
+    color: var(--text);
+    font-size: 9px;
+    overflow-wrap: anywhere;
+}
+
+.agenda-month-appointment time {
+    color: var(--navy);
+    font-weight: 700;
+}
+
+.agenda-day-panel {
+    margin-top: 22px;
+    padding: 20px;
+}
+
+.agenda-day-panel h2 {
+    margin-bottom: 16px;
+}
+
+.agenda-timeline {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.agenda-timeline li {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+}
+
+.agenda-timeline time {
+    padding-top: 10px;
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.agenda-appointment {
+    display: grid;
+    gap: 3px;
+    padding: 10px 14px;
+    border-left: 3px solid var(--mint);
+    border-radius: 8px;
+    background: #f2f8fa;
+    color: var(--text);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.agenda-appointment span,
+.agenda-empty {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.agenda-empty {
+    margin: 0;
+    padding: 14px;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+}
+
+@media (max-width: 760px) {
+    .portal-list-page {
+        width: min(calc(100% - 32px), 620px);
+        padding: 28px 0 55px;
+    }
+
+    .portal-list-page .details-heading h1,
+    .agenda-page .details-heading h1 {
+        font-size: 29px;
+    }
+
+    .agenda-page {
+        width: min(calc(100% - 32px), 620px);
+        padding: 28px 0 55px;
+    }
+
+    .agenda-toolbar {
+        align-items: flex-start;
+    }
+
+    .agenda-date-form {
+        width: 100%;
+    }
+
+    .agenda-date-form input {
+        flex: 1;
+        min-width: 0;
+    }
+}

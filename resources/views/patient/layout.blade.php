@@ -1,11 +1,14 @@
 @php
     // Dashboard: fictieve gegevens.
     // Mijn gegevens: gegevens uit MySQL.
-    $naam = isset($patient) ? $patient->voornaam . ' ' . $patient->achternaam : 'Sara Jansen';
+    $heeftPatientProfiel = isset($patient->voornaam, $patient->achternaam);
+    $naam = $heeftPatientProfiel ? $patient->voornaam . ' ' . $patient->achternaam : 'Sara Jansen';
 
-    $patientnummer = isset($patient) ? $patient->patientnummer : '10482';
+    $patientnummer = $heeftPatientProfiel && isset($patient->patientnummer)
+        ? $patient->patientnummer
+        : '10482';
 
-    $initialen = isset($patient)
+    $initialen = $heeftPatientProfiel
         ? strtoupper(substr($patient->voornaam, 0, 1) . substr($patient->achternaam, 0, 1))
         : 'SJ';
 @endphp
@@ -29,6 +32,7 @@
 
     <!-- Eén CSS-bestand voor desktop, tablet en mobiel -->
     <link rel="stylesheet" href="{{ asset('css/patient-portaal.css') }}">
+    @stack('styles')
 </head>
 
 <body>
@@ -90,23 +94,38 @@
                     </a>
 
 
-                    <!-- Functies voor volgende sprints -->
-                    <span class="nav-link nav-placeholder">
+                    <a href="{{ route('agenda.index') }}"
+                        class="nav-link {{ request()->routeIs('agenda.index') ? 'active' : '' }}"
+                        @if (request()->routeIs('agenda.index')) aria-current="page" @endif>
                         <i class="fa-regular fa-calendar"></i>
                         Mijn afspraken
-                    </span>
+                    </a>
+
+                    <a href="{{ route('patienten.index') }}"
+                        class="nav-link {{ request()->routeIs('patienten.index') ? 'active' : '' }}"
+                        @if (request()->routeIs('patienten.index')) aria-current="page" @endif>
+                        <i class="fa-solid fa-users"></i>
+                        Patiënten
+                    </a>
+
+                    <a href="{{ route('behandelingen.index') }}"
+                        class="nav-link {{ request()->routeIs('behandelingen.index') ? 'active' : '' }}"
+                        @if (request()->routeIs('behandelingen.index')) aria-current="page" @endif>
+                        <i class="fa-solid fa-tooth"></i>
+                        Behandelingen
+                    </a>
 
                     <span class="nav-link nav-placeholder">
                         <i class="fa-solid fa-plus"></i>
                         Afspraak maken
                     </span>
 
-                    <span class="nav-link nav-placeholder">
+                    <a href="{{ route('facturen.index') }}"
+                        class="nav-link {{ request()->routeIs('facturen.*') ? 'active' : '' }}"
+                        @if (request()->routeIs('facturen.*')) aria-current="page" @endif>
                         <i class="fa-regular fa-file-lines"></i>
-                        
-                        <a class="whitespace-nowrap px-3 py-2 rounded bg-blue-100 text-blue-700" href="{{ route('facturen.index') }}" aria-current="page"> Facturen
-                        </a>
-                    </span>
+                        Facturen
+                    </a>
 
                     <span class="nav-link nav-placeholder">
                         <i class="fa-regular fa-message"></i>

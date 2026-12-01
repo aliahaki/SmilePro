@@ -1,37 +1,26 @@
-<!DOCTYPE html>
-<html lang="nl">
+@extends('patient.layout')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Behandelingen | SmilePro</title>
-    <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
-</head>
+@section('titel', 'Behandelingen')
 
-<body>
-    <div class="app-layout">
-        <aside class="sidebar">
-            <a class="brand" href="{{ url('/') }}">Smile<span>Pro</span></a>
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/patient-overzichten.css') }}">
+@endpush
 
-            <nav class="sidebar-nav" aria-label="Hoofdnavigatie">
-                <a href="{{ route('dashboard') }}">Dashboard</a>
-                <a href="{{ route('agenda.index') }}">Agenda</a>
-                <a href="{{ route('patienten.index') }}">Patiënten</a>
-                <a href="{{ route('behandelingen.index') }}" aria-current="page">Behandelingen</a>
-                <a href="{{ route('Medewerker.index') }}">Medewerker</a>
-                <a class="whitespace-nowrap px-3 py-2 rounded bg-blue-100 text-blue-700"
-                    href="{{ route('facturen.index') }}"> Facturen
-                </a>
-            </nav>
-        </aside>
+@section('inhoud')
+    <div class="portal-list-page">
+        <header class="details-heading">
+            <div>
+                <p class="eyebrow">SMILEPRO OVERZICHT</p>
+                <h1>Behandelingen</h1>
+                <p class="details-description">Bekijk de beschikbare behandelingen.</p>
+            </div>
+        </header>
 
-        <main class="dashboard">
-            <header class="dashboard-header">
-                <h1>Behandelingen overzicht</h1>
-            </header>
-
-            <div class="patienten-tabel">
-                <table aria-label="Opgeslagen behandelingen">
+        <section class="portal-table-wrap" aria-label="Behandelingenoverzicht">
+            @if ($behandelingen->isEmpty())
+                <p class="portal-empty-state">Er zijn geen behandelingen gevonden.</p>
+            @else
+                <table class="portal-table">
                     <thead>
                         <tr>
                             <th scope="col">Naam</th>
@@ -51,17 +40,13 @@
                         @endforeach
                     </tbody>
                 </table>
-
-                @if ($behandelingen->isEmpty())
-                    <p>Er zijn geen behandelingen gevonden.</p>
-                @endif
-            </div>
-        </main>
+            @endif
+        </section>
     </div>
 
     @if ($behandelingen->isEmpty())
-        <dialog id="behandelingen-melding" class="patienten-dialog" aria-labelledby="behandelingen-melding-titel">
-            <h2 id="behandelingen-melding-titel">Behandelingen overzicht</h2>
+        <dialog id="behandelingen-melding" class="behandelingen-dialog" aria-labelledby="behandelingen-melding-titel">
+            <h2 id="behandelingen-melding-titel">Behandelingenoverzicht</h2>
             <p>Er zijn geen behandelingen gevonden.</p>
 
             <form method="dialog">
@@ -81,6 +66,4 @@
             }, 3000);
         </script>
     @endif
-</body>
-
-</html>
+@endsection
