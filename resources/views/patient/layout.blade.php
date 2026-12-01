@@ -115,10 +115,12 @@
                         Behandelingen
                     </a>
 
-                    <span class="nav-link nav-placeholder">
-                        <i class="fa-solid fa-plus"></i>
-                        Afspraak maken
-                    </span>
+                    <a href="{{ route('beschikbaarheid.index') }}"
+                        class="nav-link {{ request()->routeIs('beschikbaarheid.index') ? 'active' : '' }}"
+                        @if (request()->routeIs('beschikbaarheid.index')) aria-current="page" @endif>
+                        <i class="fa-regular fa-calendar-days"></i>
+                        Beschikbaarheid
+                    </a>
 
                     <a href="{{ route('facturen.index') }}"
                         class="nav-link {{ request()->routeIs('facturen.*') ? 'active' : '' }}"
@@ -131,11 +133,12 @@
                         <i class="fa-regular fa-message"></i>
                         Mijn berichten
                     </span>
-
-                    <span class="nav-link nav-placeholder">
+                    <a href="{{ route('feedback.index') }}"
+                        class="nav-link {{ request()->routeIs('feedback.index') ? 'active' : '' }}"
+                        @if (request()->routeIs('feedback.index')) aria-current="page" @endif>
                         <i class="fa-regular fa-star"></i>
-                        Mijn feedback
-                    </span>
+                        Feedback
+                    </a>
 
                     <!-- Medewerkers -->
                     <a href="{{ route('Medewerker.index') }}"
