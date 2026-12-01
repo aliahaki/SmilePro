@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="nl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Behandelingen | SmilePro</title>
     <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
 </head>
+
 <body>
     <div class="app-layout">
         <aside class="sidebar">
@@ -16,6 +18,10 @@
                 <a href="{{ route('agenda.index') }}">Agenda</a>
                 <a href="{{ route('patienten.index') }}">Patiënten</a>
                 <a href="{{ route('behandelingen.index') }}" aria-current="page">Behandelingen</a>
+                <a href="{{ route('Medewerker.index') }}">Medewerker</a>
+                <a class="whitespace-nowrap px-3 py-2 rounded bg-blue-100 text-blue-700"
+                    href="{{ route('facturen.index') }}"> Facturen
+                </a>
             </nav>
         </aside>
 
@@ -54,8 +60,7 @@
     </div>
 
     @if ($behandelingen->isEmpty())
-        <dialog id="behandelingen-melding" class="patienten-dialog"
-                aria-labelledby="behandelingen-melding-titel">
+        <dialog id="behandelingen-melding" class="patienten-dialog" aria-labelledby="behandelingen-melding-titel">
             <h2 id="behandelingen-melding-titel">Behandelingen overzicht</h2>
             <p>Er zijn geen behandelingen gevonden.</p>
 
@@ -77,4 +82,5 @@
         </script>
     @endif
 </body>
+
 </html>
