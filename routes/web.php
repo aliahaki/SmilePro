@@ -1,5 +1,5 @@
 <?php
-
+use Illuminate\Database\QueryException;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MedewerkerController;
 use App\Http\Controllers\FactuurController;
@@ -57,3 +57,13 @@ Route::get('/agenda', [AgendaController::class, 'index'])
 
 Route::get('/behandelingen', [BehandelingController::class, 'index'])
     ->name('behandelingen.index');
+
+
+Route::post('/patienten', [PatientController::class, 'store'])
+    ->name('patienten.store');
+
+Route::post('/agenda', [AgendaController::class, 'store'])
+    ->name('agenda.store');
+
+Route::post('/behandelingen', [BehandelingController::class, 'store'])
+    ->name('behandelingen.store');

@@ -61,8 +61,8 @@ CREATE TABLE `Patient` (
 
 CREATE TABLE `behandeling` (
     `Id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    `MedewerkerId` INT UNSIGNED NOT NULL,
-    `PatientId` INT UNSIGNED NOT NULL,
+    `MedewerkerId` INT UNSIGNED NULL DEFAULT NULL,
+    `PatientId` INT UNSIGNED NULL DEFAULT NULL,
     `Naam` VARCHAR(100) NOT NULL,
     `Beschrijving` TEXT NULL,
     `DuurInminuten` SMALLINT UNSIGNED NOT NULL,

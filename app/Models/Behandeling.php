@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 
 class Behandeling extends Model
 {
@@ -14,8 +15,6 @@ class Behandeling extends Model
 
     public static function overzichtAanbod(): \Illuminate\Support\Collection
     {
-        return static::query()
-            ->orderBy('Naam')
-            ->get(['Naam', 'Beschrijving', 'DuurInminuten', 'Tarief']);
+        return collect(DB::select('CALL sp_behandelingen_overzicht()'));
     }
 }
