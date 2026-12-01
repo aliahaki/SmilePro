@@ -1,7 +1,8 @@
 <?php
 
-use App\Providers\AppServiceProvider;
-
 return [
-    AppServiceProvider::class,
+    App\Providers\AfspraakbevestigingProvider::class,
+    App\Providers\AppServiceProvider::class,
+    App\Providers\FeedbackProvider::class,
+    App\Providers\FeedbackProvider::class,
 ];

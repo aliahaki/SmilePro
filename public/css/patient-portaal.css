@@ -1,0 +1,2107 @@
+
+/* =========================================
+   SMILEPRO - PATIENTPORTAAL
+   DASHBOARD EN MIJN GEGEVENS
+   DESKTOP, TABLET EN MOBIEL
+========================================= */
+
+/* =========================================
+   1. ALGEMENE INSTELLINGEN
+========================================= */
+
+:root {
+    --navy: #0b304d;
+    --navy-light: #244966;
+    --blue: #168fc9;
+    --mint: #4bc3a5;
+    --background: #f3f8fa;
+    --text: #123954;
+    --muted: #8297a9;
+    --border: #e5eef3;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Inter", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.eyebrow {
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+/* =========================================
+   2. ALGEMENE LAYOUT
+========================================= */
+
+.portal-layout {
+    min-height: 100vh;
+}
+
+.portal-shell {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 100vh;
+    margin-left: 220px;
+}
+
+.portal-main {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+}
+
+/* =========================================
+   3. ZIJBALK DESKTOP
+========================================= */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    width: 220px;
+    height: 100vh;
+    padding: 22px 14px 14px;
+
+    background: var(--navy);
+    color: #b6d2e3;
+}
+
+.sidebar-content {
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+/* Logo */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 2px 6px;
+}
+
+.logo-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 35px;
+    height: 35px;
+
+    border-radius: 9px;
+    background: #184a61;
+    color: var(--mint);
+    font-size: 19px;
+}
+
+.logo-name {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.2;
+}
+
+.logo-name strong {
+    color: white;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.logo-name strong span {
+    color: var(--mint);
+}
+
+.logo-name small {
+    margin-top: 3px;
+    color: #a3d8e8;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* Scheidingslijn */
+
+.sidebar-divider {
+    height: 1px;
+    margin: 23px 4px 20px;
+    background: #ffffff19;
+}
+
+/* Welkomsttekst */
+
+.sidebar-greeting {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 8px;
+}
+
+.sidebar-greeting span {
+    color: #8db4cd;
+    font-size: 11px;
+}
+
+.sidebar-greeting strong {
+    color: white;
+    font-size: 13px;
+}
+
+.menu-title {
+    padding: 22px 8px 11px;
+    color: #7aa6c0;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   4. NAVIGATIEMENU
+========================================= */
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    min-height: 41px;
+    padding: 0 12px;
+    border-radius: 8px;
+
+    color: #b6d2e3;
+    font-size: 12px;
+}
+
+.nav-link > i {
+    width: 16px;
+    flex-shrink: 0;
+    font-size: 15px;
+}
+
+a.nav-link:hover {
+    background: #ffffff12;
+}
+
+.nav-link.active {
+    border-left: 3px solid var(--mint);
+    background: var(--navy-light);
+    color: white;
+    font-weight: 700;
+}
+
+.nav-placeholder {
+    cursor: default;
+}
+
+/* =========================================
+   5. HULP NODIG
+========================================= */
+
+.sidebar-bottom {
+    margin-top: 25px;
+}
+
+.help-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 14px 12px;
+    border-radius: 10px;
+    background: #214967;
+}
+
+.help-box > i {
+    color: var(--mint);
+    font-size: 14px;
+}
+
+.help-box div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.help-box strong {
+    color: white;
+    font-size: 11px;
+}
+
+.help-box span {
+    color: #b2ddec;
+    font-size: 11px;
+}
+
+.help-box small {
+    color: #89b3c9;
+    font-size: 9px;
+}
+
+/* =========================================
+   6. BOVENBALK
+========================================= */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    width: 100%;
+    height: 66px;
+    padding: 0 34px;
+
+    border-bottom: 1px solid #e8eff3;
+    background: white;
+}
+
+.topbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.notification-box {
+    display: grid;
+    place-items: center;
+
+    width: 35px;
+    height: 35px;
+    margin-right: 5px;
+
+    border: 1px solid #e0eaf0;
+    border-radius: 9px;
+
+    color: var(--navy);
+    font-size: 16px;
+}
+
+.top-avatar,
+.profile-avatar {
+    display: grid;
+    place-items: center;
+
+    background: linear-gradient(135deg, #2190c1, #39bba7);
+    color: white;
+    font-weight: 700;
+}
+
+.top-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 9px;
+    font-size: 11px;
+}
+
+.top-user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.top-user-info strong {
+    font-size: 11px;
+}
+
+.top-user-info small {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+/* =========================================
+   7. DASHBOARD - ALGEMEEN
+========================================= */
+
+.dashboard-container {
+    width: min(calc(100% - 48px), 900px);
+    margin: 0 auto;
+    padding: 35px 0 70px;
+}
+
+/* =========================================
+   8. DASHBOARD WELKOMSTBANNER
+========================================= */
+
+.dashboard-hero {
+    position: relative;
+    min-height: 260px;
+    overflow: hidden;
+
+    border-radius: 17px;
+    background: #0b4665;
+    box-shadow: 0 12px 30px #153d510e;
+}
+
+.dashboard-hero-image {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    width: 47%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.dashboard-hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        105deg,
+        #0a3b5b 0%,
+        #075b77 61%,
+        transparent 61.2%
+    );
+}
+
+.dashboard-hero-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 590px;
+    padding: 40px;
+    color: white;
+}
+
+.hero-date {
+    margin-bottom: 20px;
+    color: #7ae0d0;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.dashboard-hero h1 {
+    margin-bottom: 14px;
+    font-size: clamp(26px, 2.4vw, 37px);
+    font-weight: 500;
+    letter-spacing: -1.3px;
+    line-height: 1.15;
+}
+
+.dashboard-hero-content > p:not(.hero-date) {
+    max-width: 410px;
+    color: #e5f3f7;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.hero-demo-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 22px;
+    padding: 12px 17px;
+
+    border-radius: 7px;
+    background: var(--mint);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.hero-care-badge {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: white;
+    box-shadow: 0 6px 20px #00000012;
+}
+
+.hero-care-badge > i {
+    color: #24ad92;
+    font-size: 17px;
+}
+
+.hero-care-badge > div {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-care-badge strong {
+    font-size: 10px;
+}
+
+.hero-care-badge small {
+    color: var(--muted);
+    font-size: 8px;
+}
+
+/* =========================================
+   9. DASHBOARD SECTIES
+========================================= */
+
+.dashboard-section {
+    margin-top: 38px;
+}
+
+.section-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.dashboard-section h2 {
+    margin-top: 10px;
+    color: var(--navy);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.demo-label {
+    color: #9aabb8;
+    font-size: 9px;
+}
+
+/* =========================================
+   10. OVERZICHTSKAARTEN
+========================================= */
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.overview-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 198px;
+    padding: 17px;
+
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: white;
+    box-shadow: 0 9px 23px #153d5107;
+}
+
+.overview-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    min-height: 38px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #eaf0f4;
+
+    color: #7d91a4;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.small-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 32px;
+
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.small-icon.blue,
+.information-icon.blue {
+    background: #e7f5fc;
+    color: var(--blue);
+}
+
+.small-icon.green,
+.information-icon.green {
+    background: #e6f8f2;
+    color: #2daf91;
+}
+
+.small-icon.orange {
+    background: #fff3e5;
+    color: #d99a37;
+}
+
+.overview-card-content {
+    padding-top: 14px;
+}
+
+.overview-card-content h3,
+.appointment-info h3 {
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.overview-card-content p,
+.appointment-info p,
+.invoice-preview p {
+    margin-top: 5px;
+    color: #8096a6;
+    font-size: 10px;
+}
+
+.overview-card-content small,
+.appointment-info small,
+.invoice-preview small {
+    display: block;
+    margin-top: 8px;
+    color: #9baebc;
+    font-size: 9px;
+}
+
+.overview-card-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: auto;
+    padding-top: 13px;
+
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+a.overview-card-link:hover {
+    text-decoration: underline;
+}
+
+.overview-card-link.inactive {
+    cursor: default;
+}
+
+/* =========================================
+   11. AFSPRAAK EN FACTUUR
+========================================= */
+
+.appointment-preview {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding-top: 15px;
+}
+
+.appointment-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.appointment-date strong {
+    color: var(--navy);
+    font-size: 29px;
+    line-height: 1;
+}
+
+.appointment-date span {
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.appointment-date small {
+    color: #8da3b5;
+    font-size: 9px;
+}
+
+.invoice-preview {
+    padding-top: 14px;
+}
+
+.invoice-preview h3 {
+    color: var(--navy);
+    font-size: 25px;
+    font-weight: 700;
+}
+
+/* =========================================
+   12. DIRECT REGELEN
+========================================= */
+
+.actions-section {
+    margin-top: 36px;
+}
+
+.actions-section h2 {
+    margin-bottom: 16px;
+}
+
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.quick-action {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    min-width: 0;
+    min-height: 65px;
+    padding: 11px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+}
+
+.quick-action > div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.quick-action strong {
+    color: var(--navy);
+    font-size: 10px;
+}
+
+.quick-action small {
+    color: #94a6b4;
+    font-size: 8px;
+}
+
+.quick-action > i {
+    color: var(--blue);
+    font-size: 11px;
+}
+
+.quick-action.inactive {
+    cursor: default;
+}
+
+/* =========================================
+   13. TANDHEELKUNDIGE TIP
+========================================= */
+
+.dental-tip {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    margin-top: 21px;
+    padding: 16px 19px;
+
+    border: 1px solid #d5f0e9;
+    border-radius: 12px;
+    background: #e4f6f1;
+}
+
+.tip-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+    background: var(--mint);
+    color: white;
+}
+
+.dental-tip > div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.tip-label {
+    color: #279a80;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.dental-tip strong {
+    color: var(--navy);
+    font-size: 11px;
+}
+
+.dental-tip small {
+    color: #7e9d99;
+    font-size: 9px;
+}
+
+.tip-link {
+    color: #168e79;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* =========================================
+   14. PAGINA MIJN GEGEVENS
+========================================= */
+
+.details-container {
+    width: min(calc(100% - 48px), 830px);
+    margin: 0 auto;
+    padding: 46px 0 80px;
+}
+
+.details-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.details-heading h1 {
+    margin: 12px 0;
+    color: var(--navy);
+    font-size: 35px;
+    font-weight: 600;
+    letter-spacing: -1.5px;
+}
+
+.details-description {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Voor wanneer deze functie later wordt gemaakt */
+.edit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    flex-shrink: 0;
+
+    min-height: 41px;
+    padding: 0 16px;
+
+    border: 0;
+    border-radius: 8px;
+    background: var(--mint);
+    color: var(--navy);
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.edit-button:disabled {
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   15. PROFIELKAART EN GEGEVENSKAARTEN
+========================================= */
+
+.details-grid {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.profile-card,
+.information-card {
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 10px 24px #153d5109;
+}
+
+.profile-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-height: 247px;
+    padding: 24px 18px;
+    text-align: center;
+}
+
+.profile-avatar {
+    width: 70px;
+    height: 70px;
+    margin-bottom: 16px;
+
+    border-radius: 17px;
+    font-size: 21px;
+}
+
+.profile-card h2 {
+    margin-bottom: 5px;
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.profile-card > p {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.profile-status {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    width: 100%;
+    margin-top: 24px;
+    padding: 12px;
+
+    border-radius: 9px;
+    background: #e7f7f2;
+    text-align: left;
+}
+
+.profile-status > i {
+    color: #21a884;
+    font-size: 15px;
+}
+
+.profile-status div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.profile-status strong {
+    color: #21866d;
+    font-size: 10px;
+}
+
+.profile-status small {
+    color: #7aa59a;
+    font-size: 9px;
+}
+
+.details-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.information-card {
+    padding: 24px 23px;
+}
+
+.information-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.information-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 33px;
+    height: 33px;
+
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+.information-heading h2 {
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.information-heading p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+/* =========================================
+   16. PERSOONLIJKE GEGEVENS
+========================================= */
+
+.personal-data-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 22px;
+    row-gap: 21px;
+}
+
+.data-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 6px;
+}
+
+.data-field span {
+    color: #93a4b3;
+    font-size: 10px;
+}
+
+.data-field strong {
+    overflow-wrap: anywhere;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* =========================================
+   17. CONTACTGEGEVENS
+========================================= */
+
+.contact-data-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 22px;
+    row-gap: 21px;
+}
+
+.contact-data-field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.contact-data-field > i {
+    flex-shrink: 0;
+    width: 16px;
+    color: var(--blue);
+    font-size: 15px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* =========================================
+   18. FOOTER
+========================================= */
+
+.portal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    min-height: 42px;
+    padding: 12px 34px;
+
+    border-top: 1px solid #e4ecf1;
+    color: #90a4b5;
+    font-size: 9px;
+}
+
+.portal-footer i {
+    margin-right: 5px;
+}
+
+/* =========================================
+   19. UNHAPPY SCENARIO
+========================================= */
+
+.error-page {
+    display: grid;
+    place-items: center;
+
+    min-height: 100vh;
+    padding: 20px;
+    background: #f0f9fb;
+}
+
+.error-card {
+    width: min(100%, 480px);
+    padding: 42px 30px;
+
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: white;
+    box-shadow: 0 12px 35px #0e395015;
+    text-align: center;
+}
+
+.error-icon {
+    display: grid;
+    place-items: center;
+
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 20px;
+
+    border-radius: 50%;
+    background: #e5f7f1;
+    color: #178f76;
+    font-size: 24px;
+}
+
+.error-card h1 {
+    margin-bottom: 12px;
+    color: var(--navy);
+    font-size: 24px;
+}
+
+.error-card h2 {
+    color: var(--navy);
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.error-card p {
+    margin: 15px 0 25px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.error-button {
+    display: inline-flex;
+    padding: 12px 17px;
+
+    border-radius: 8px;
+    background: var(--mint);
+    color: var(--navy);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* =========================================
+   20. HAMBURGERMENU - DESKTOP
+========================================= */
+
+/* Hamburger en sluitknop verbergen op desktop */
+.mobile-menu-button,
+.sidebar-close-button,
+.menu-backdrop {
+    display: none;
+}
+
+/* =========================================
+   21. TABLET EN MOBIEL TOT 900PX
+   HAMBURGERMENU ZOALS FIGMA
+========================================= */
+
+@media (max-width: 900px) {
+
+    /* De pagina gebruikt de volledige breedte. */
+    .portal-layout {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .portal-shell {
+        width: 100%;
+        min-width: 0;
+        margin-left: 0;
+    }
+
+    .portal-main {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* =========================
+       WITTE BOVENBALK
+    ========================== */
+
+    .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        width: 100%;
+        height: 62px;
+        padding: 0 16px;
+
+        background: white;
+    }
+
+    /* Hamburger linksboven */
+    .mobile-menu-button {
+        display: grid;
+        place-items: center;
+
+        width: 37px;
+        height: 37px;
+        flex-shrink: 0;
+
+        border: 1px solid #e1eaf0;
+        border-radius: 9px;
+        background: white;
+
+        color: var(--navy);
+        font-size: 17px;
+        cursor: pointer;
+    }
+
+    /* Gebruiker rechtsboven */
+    .topbar-profile {
+        margin-left: auto;
+    }
+
+    /* =========================
+       DONKERE ACHTERGROND
+    ========================== */
+
+    .menu-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+
+        width: 100%;
+        height: 100%;
+
+        border: 0;
+        background: rgba(5, 23, 39, 0.55);
+        cursor: pointer;
+    }
+
+    body.patient-menu-open .menu-backdrop {
+        display: block;
+    }
+
+    body.patient-menu-open {
+        overflow: hidden;
+    }
+
+    /* =========================
+       SCHUIVENDE ZIJBALK
+    ========================== */
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 100;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        width: min(78vw, 280px);
+        height: 100vh;
+        height: 100dvh;
+
+        padding: 22px 14px 14px;
+        background: var(--navy);
+        color: #b6d2e3;
+
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior: contain;
+
+        /* Menu standaard gesloten */
+        transform: translateX(-105%);
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            transform 0.25s ease,
+            visibility 0.25s ease;
+    }
+
+    /* Menu open */
+    body.patient-menu-open .sidebar {
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .sidebar-content {
+        display: block;
+        width: 100%;
+        overflow: visible;
+    }
+
+    /* Logo met X rechts */
+    .sidebar-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .sidebar-header .logo {
+        margin-bottom: 0;
+    }
+
+    .sidebar-close-button {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+
+        width: 33px;
+        height: 33px;
+
+        border: 1px solid #ffffff30;
+        border-radius: 8px;
+        background: #214967;
+
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    /* Alle menu-informatie zichtbaar */
+    .sidebar-divider {
+        display: block;
+        margin: 23px 4px 20px;
+    }
+
+    .sidebar-greeting {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .menu-title {
+        display: block;
+    }
+
+    /* Alle menuknoppen onder elkaar */
+    .sidebar-nav {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+
+        width: 100%;
+        padding: 0;
+        overflow: visible;
+    }
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+
+        width: 100%;
+        min-height: 43px;
+        flex-shrink: 0;
+        padding: 0 12px;
+
+        white-space: normal;
+        font-size: 12px;
+    }
+
+    /* Toekomstige menuonderdelen tonen */
+    .nav-placeholder {
+        display: flex;
+    }
+
+    /* Actieve knop zoals Figma */
+    .nav-link.active {
+        background: var(--navy-light);
+        border-left: 3px solid var(--mint);
+        color: white;
+        font-weight: 700;
+    }
+
+    /* Hulp nodig onderaan */
+    .sidebar-bottom {
+        display: block;
+        width: 100%;
+        margin-top: 24px;
+    }
+
+    .help-box {
+        display: flex;
+    }
+
+    /* =========================
+       DASHBOARD RESPONSIVE
+    ========================== */
+
+    .dashboard-container,
+    .details-container {
+        width: min(calc(100% - 36px), 900px);
+    }
+
+    .dashboard-hero-content {
+        padding: 32px;
+    }
+
+    .quick-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .overview-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    /* Gegevenspagina op tablet */
+    .details-grid {
+        grid-template-columns: 210px minmax(0, 1fr);
+    }
+}
+
+/* =========================================
+   22. MOBIEL TOT 760PX
+========================================= */
+
+@media (max-width: 760px) {
+
+    .topbar {
+        height: 57px;
+        padding: 0 18px;
+    }
+
+    .dashboard-container,
+    .details-container {
+        width: min(calc(100% - 32px), 620px);
+        margin: 0 auto;
+        padding: 28px 0 55px;
+    }
+
+    /* Dashboard welkom */
+    .dashboard-hero {
+        min-height: 320px;
+    }
+
+    .dashboard-hero-image {
+        width: 100%;
+        opacity: 0.25;
+    }
+
+    .dashboard-hero-overlay {
+        background: linear-gradient(
+            110deg,
+            #083d5be8,
+            #075b77cf
+        );
+    }
+
+    .dashboard-hero-content {
+        padding: 28px 22px 80px;
+    }
+
+    .dashboard-hero h1 {
+        font-size: 29px;
+    }
+
+    .hero-care-badge {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    /* Mijn gegevens */
+    .details-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .details-heading h1 {
+        font-size: clamp(26px, 7vw, 34px);
+        line-height: 1.2;
+    }
+
+    .details-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .profile-card {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .information-card {
+        min-width: 0;
+        padding: 21px 18px;
+    }
+
+    /* Footer */
+    .portal-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 14px 18px;
+    }
+
+    .top-user-info {
+        display: none;
+    }
+}
+
+/* =========================================
+   23. KLEINE SCHERMEN TOT 520PX
+========================================= */
+
+@media (max-width: 520px) {
+
+    /* Dashboardkaarten onder elkaar */
+    .overview-grid,
+    .quick-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .overview-card:last-child {
+        grid-column: auto;
+    }
+
+    .dashboard-hero-content {
+        padding: 25px 20px 85px;
+    }
+
+    .dashboard-hero h1 {
+        font-size: 26px;
+    }
+
+    .dental-tip {
+        flex-wrap: wrap;
+    }
+
+    .tip-link {
+        margin-left: 52px;
+    }
+
+    /* Gegevensvelden onder elkaar */
+    .personal-data-grid,
+    .contact-data-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .information-card {
+        padding: 20px 18px;
+    }
+
+    .edit-button {
+        width: 100%;
+    }
+
+    .notification-box {
+        display: none;
+    }
+}
+
+/* =========================================
+   24. EXTRA SMALLE SCHERMEN
+========================================= */
+
+@media (max-width: 300px) {
+
+    /* Ook bij een heel smalle Inspecteren-breedte
+       blijft de pagina leesbaar. */
+
+    .dashboard-container,
+    .details-container {
+        width: calc(100% - 20px);
+    }
+
+    .dashboard-hero-content {
+        padding: 18px 12px 85px;
+    }
+
+    .dashboard-hero h1 {
+        font-size: 22px;
+    }
+
+    .dashboard-hero-content > p:not(.hero-date) {
+        font-size: 11px;
+    }
+
+    .sidebar {
+        width: min(88vw, 280px);
+        padding: 16px 9px;
+    }
+
+    .logo {
+        gap: 6px;
+        padding: 2px;
+    }
+
+    .logo-name strong {
+        font-size: 15px;
+    }
+
+    .logo-name small {
+        font-size: 6px;
+    }
+
+    .sidebar-close-button {
+        width: 28px;
+        height: 28px;
+    }
+
+    .details-heading h1 {
+        font-size: 25px;
+        letter-spacing: -0.7px;
+    }
+
+    .topbar {
+        padding: 0 10px;
+    }
+
+    .information-card,
+    .profile-card {
+        padding: 16px 12px;
+    }
+
+    .contact-data-field {
+        align-items: flex-start;
+    }
+
+    .error-card {
+        padding: 28px 15px;
+    }
+}
+
+/* =========================================
+   25. TOEGANKELIJKHEID
+========================================= */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+}
+
+.mobile-menu-button:focus-visible,
+.sidebar-close-button:focus-visible {
+    outline: 3px solid var(--mint);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .sidebar {
+        transition: none;
+    }
+}
+
+/* =========================================
+   26. BESCHIKBAARHEID OVERZICHT
+========================================= */
+
+.subtitle {
+    margin-bottom: 8px;
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.dashboard-container > h1 {
+    margin-bottom: 25px;
+    color: var(--navy);
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.availability-box {
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 8px 24px #153d5108;
+}
+
+.box-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    color: var(--navy);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.calendar-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #e7f5fc;
+    color: var(--blue);
+    font-size: 17px;
+}
+
+.date-section {
+    margin-bottom: 25px;
+}
+
+.date-title {
+    margin-bottom: 14px;
+    color: var(--navy);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.slots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.slot-card {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: #fbfdfe;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.slot-card:hover {
+    border-color: var(--blue);
+    box-shadow: 0 5px 16px #153d5110;
+}
+
+.slot-time {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.employee-name {
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.employee-function {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.status {
+    align-self: flex-start;
+    margin-top: 5px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #e6f8f2;
+    color: #21866d;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.error-message,
+.empty-message {
+    padding: 20px;
+    border-radius: 10px;
+    background: #fff3e5;
+    color: #9b6724;
+    font-size: 13px;
+}
+
+.empty-message p {
+    margin-top: 7px;
+}
+
+@media (max-width: 760px) {
+    .availability-box {
+        padding: 17px;
+    }
+
+    .slots {
+        grid-template-columns: 1fr;
+    }
+
+    .date-title {
+        font-size: 15px;
+    }
+}
+
+/* Afspraakbevestiging */
+
+.afspraakbevestiging-page {
+    display: flex;
+    justify-content: center;
+    padding: 45px 24px;
+}
+
+.afspraakbevestiging-card {
+    width: 100%;
+    max-width: 650px;
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 8px 24px #153d5108;
+    text-align: center;
+}
+
+.afspraakbevestiging-icon {
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #e6f8f2;
+    color: #21866d;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.afspraakbevestiging-card h1 {
+    margin-bottom: 12px;
+    color: var(--navy);
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.afspraakbevestiging-card > p {
+    margin-bottom: 25px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.afspraakbevestiging-details {
+    margin: 25px 0;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fbfdfe;
+    text-align: left;
+}
+
+.afspraakbevestiging-details h2 {
+    margin-bottom: 18px;
+    color: var(--navy);
+    font-size: 18px;
+}
+
+.afspraakbevestiging-details p {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.afspraakbevestiging-details strong {
+    color: var(--navy);
+}
+
+.afspraakbevestiging-card form button {
+    width: 100%;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 9px;
+    background: var(--blue);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.afspraakbevestiging-card form button:hover {
+    background: var(--navy);
+    transform: translateY(-2px);
+}
+
+.afspraakbevestiging-email {
+    margin-top: 20px;
+    color: #21866d !important;
+    font-weight: 600;
+}
+
+@media (max-width: 760px) {
+    .afspraakbevestiging-page {
+        padding: 20px 12px;
+    }
+
+    .afspraakbevestiging-card {
+        padding: 22px 17px;
+    }
+
+    .afspraakbevestiging-card h1 {
+        font-size: 24px;
+    }
+
+    .afspraakbevestiging-details p {
+        flex-direction: column;
+        gap: 4px;
+    }
+}
+/* =========================================
+   FEEDBACK OVERZICHT
+========================================= */
+
+.feedback-page {
+    width: min(calc(100% - 48px), 1100px);
+    margin: 0 auto;
+    padding: 35px 0 60px;
+}
+
+.feedback-card {
+    width: 100%;
+}
+
+.feedback-header {
+    margin-bottom: 28px;
+}
+
+.feedback-header h1 {
+    margin-bottom: 8px;
+    color: var(--navy);
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.feedback-header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.feedback-item {
+    margin-bottom: 18px;
+    padding: 22px 24px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--white);
+    box-shadow: 0 4px 15px rgba(11, 48, 77, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feedback-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(11, 48, 77, 0.09);
+}
+
+.feedback-item-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 17px;
+}
+
+.feedback-item h2 {
+    margin-bottom: 4px;
+    color: var(--navy);
+    font-size: 17px;
+}
+
+.feedback-date {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.feedback-rating {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.feedback-stars {
+    color: #f3b63f;
+    font-size: 19px;
+    letter-spacing: 2px;
+}
+
+.rating-number {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.feedback-message {
+    padding: 13px 15px;
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--text);
+    font-size: 13px;
+}
+
+.feedback-comment {
+    margin-top: 12px;
+    padding-left: 13px;
+    border-left: 3px solid var(--mint);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.feedback-comment strong {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--navy);
+}
+
+.feedback-empty {
+    padding: 25px;
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--muted);
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .feedback-page {
+        width: calc(100% - 28px);
+        padding-top: 22px;
+    }
+
+    .feedback-header h1 {
+        font-size: 24px;
+    }
+
+    .feedback-item {
+        padding: 17px;
+    }
+
+    .feedback-item-header {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .feedback-stars {
+        font-size: 15px;
+    }
+}
+/* Feedback foutmelding */
+
+.feedback-error-page {
+    min-height: calc(100vh - 140px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+.feedback-error-card {
+    width: 100%;
+    max-width: 520px;
+    padding: 42px 35px;
+    text-align: center;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(11, 48, 77, 0.08);
+}
+
+.feedback-error-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    background: #fff3e8;
+    color: #d97706;
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.feedback-error-card h1 {
+    margin-bottom: 12px;
+    color: var(--navy);
+    font-size: 26px;
+}
+
+.feedback-error-description {
+    margin-bottom: 8px;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.feedback-error-help {
+    margin-bottom: 25px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.feedback-error-button {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 8px;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.feedback-error-button:hover {
+    background: var(--teal);
+}

@@ -1,0 +1,453 @@
+:root {
+    --background: #f4f8f7;
+    --surface: #ffffff;
+    --ink: #103533;
+    --muted: #4d6663;
+    --accent: #086256;
+    --mint: #d9f0e8;
+    --border: #dce7e4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    line-height: 1.55;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.app-layout {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.sidebar {
+    padding: 2rem 1.25rem;
+    background: var(--surface);
+    border-inline-end: 1px solid var(--border);
+}
+
+.brand {
+    display: inline-block;
+    margin: 0 0 2rem 0.75rem;
+    color: var(--ink);
+    font-size: 1.75rem;
+    font-weight: 750;
+    letter-spacing: -0.06em;
+    text-decoration: none;
+}
+
+.brand span {
+    color: var(--accent);
+}
+
+.sidebar-nav {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.sidebar-nav a {
+    padding: 0.7rem 0.85rem;
+    border-radius: 0.65rem;
+    color: var(--muted);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.sidebar-nav a:hover {
+    background: var(--background);
+    color: var(--ink);
+}
+
+.sidebar-nav a[aria-current="page"] {
+    background: var(--mint);
+    color: var(--accent);
+}
+
+.dashboard {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding: clamp(1.5rem, 5vw, 4rem);
+}
+
+.dashboard-header {
+    margin-bottom: 2rem;
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+}
+
+.dashboard-header p {
+    margin: 0.5rem 0 0;
+    color: var(--muted);
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem;
+}
+
+.dashboard-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--surface);
+    box-shadow: 0 4px 16px rgb(16 53 51 / 5%);
+}
+
+.dashboard-card-primary {
+    border-color: #b8dbd0;
+    background: #edf8f4;
+}
+
+.dashboard-card h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.dashboard-card p {
+    margin: 0.5rem 0 1.5rem;
+    color: var(--muted);
+}
+
+.card-link {
+    display: inline-flex;
+    gap: 0.65rem;
+    align-items: center;
+    margin-top: auto;
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.55rem;
+    background: var(--mint);
+    color: var(--accent);
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.card-link:hover,
+.dashboard-card-primary .card-link {
+    background: var(--accent);
+    color: white;
+}
+
+.dashboard-card-primary .card-link:hover {
+    background: #064b42;
+}
+
+@media (max-width: 700px) {
+    .app-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sidebar {
+        padding: 1rem 1.25rem;
+        border-inline-end: 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+        margin: 0 0 0.75rem;
+    }
+
+    .sidebar-nav {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-nav a {
+        font-size: 0.9rem;
+    }
+}
+
+.patienten-tabel {
+    overflow-x: auto;
+    border: 1px solid #dce7e4;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.patienten-tabel table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.patienten-tabel th,
+.patienten-tabel td {
+    padding: 14px 18px;
+}
+
+.patienten-tabel th {
+    background: #d9f0e8;
+    color: #103533;
+}
+
+.patienten-tabel td {
+    border-top: 1px solid #dce7e4;
+}
+
+.patienten-tabel p {
+    margin: 0;
+    padding: 18px;
+    color: #4d6663;
+}
+
+.patienten-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    box-sizing: border-box;
+    width: min(24rem, calc(100% - 2rem));
+    padding: 1.5rem;
+    border: 1px solid #b8dbd0;
+    border-radius: 12px;
+    background: #fff;
+    color: #103533;
+    box-shadow: 0 12px 36px rgb(16 53 51 / 20%);
+}
+
+.patienten-dialog::backdrop {
+    background: rgb(16 53 51 / 45%);
+}
+
+.patienten-dialog h2 {
+    margin: 0 0 0.5rem;
+}
+
+.patienten-dialog button {
+    padding: 0.6rem 1rem;
+    border: 0;
+    border-radius: 6px;
+    background: #086256;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.patienten-dialog button:focus-visible {
+    outline: 2px solid #086256;
+    outline-offset: 3px;
+}
+
+.agenda-paneel {
+    overflow: hidden;
+    border: 1px solid #dce7e4;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.agenda-werkbalk,
+.agenda-weekknoppen,
+.agenda-datumformulier {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+}
+
+.agenda-werkbalk {
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.agenda-weekknoppen a,
+.agenda-datumformulier input,
+.agenda-datumformulier button {
+    padding: .5rem .75rem;
+    border: 1px solid #dce7e4;
+    border-radius: 8px;
+    background: #fff;
+    color: #103533;
+    font: inherit;
+    text-decoration: none;
+}
+
+.agenda-datumformulier button {
+    border-color: #086256;
+    background: #086256;
+    color: #fff;
+    cursor: pointer;
+}
+
+.agenda-week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: .25rem;
+    padding: .75rem;
+    border-top: 1px solid #dce7e4;
+}
+
+.agenda-week a {
+    display: grid;
+    justify-items: center;
+    gap: .25rem;
+    padding: .5rem 0;
+    border-radius: 8px;
+    color: #103533;
+    text-decoration: none;
+}
+
+.agenda-week span {
+    font-size: .8rem;
+}
+
+.agenda-week strong {
+    font-size: 1.2rem;
+}
+
+.agenda-week a:hover,
+.agenda-weekknoppen a:hover {
+    background: #edf8f4;
+}
+
+.agenda-week a[aria-current="date"] {
+    background: #d9f0e8;
+    color: #086256;
+}
+
+.agenda-dag {
+    margin-top: 1rem;
+    padding: 1.25rem;
+}
+
+.agenda-dag h2 {
+    margin: 0 0 1rem;
+    font-size: 1.2rem;
+}
+
+.agenda-tijdlijn {
+    display: grid;
+    gap: .75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.agenda-tijdlijn li {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    align-items: start;
+    gap: .75rem;
+}
+
+.agenda-tijdlijn time {
+    padding-top: .75rem;
+    color: #086256;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.agenda-afspraak {
+    display: grid;
+    gap: .15rem;
+    padding: .75rem 1rem;
+    border-inline-start: 4px solid #086256;
+    border-radius: 8px;
+    background: #edf8f4;
+    overflow-wrap: anywhere;
+}
+
+.agenda-afspraak span,
+.agenda-leeg {
+    color: #4d6663;
+}
+
+.agenda-leeg {
+    margin: 0;
+    padding: 1rem;
+    border: 1px dashed #b8dbd0;
+    border-radius: 8px;
+}
+
+#agenda-maandtitel {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.agenda-maand-scroll {
+    overflow-x: auto;
+    border-top: 1px solid #dce7e4;
+}
+
+.agenda-maand {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 1px;
+    min-width: 46rem;
+    background: #dce7e4;
+}
+
+.agenda-weekdag {
+    padding: .65rem;
+    background: #edf8f4;
+    color: #103533;
+    font-weight: 700;
+    text-align: center;
+}
+
+.agenda-maand-dag,
+.agenda-maand-leeg {
+    min-height: 7rem;
+    padding: .5rem;
+    background: #fff;
+}
+
+.agenda-maand-leeg {
+    background: #f4f8f7;
+}
+
+.agenda-maand-dag:has([aria-current="date"]) {
+    background: #f0faf6;
+}
+
+.agenda-dagnummer {
+    display: inline-grid;
+    min-width: 2rem;
+    min-height: 2rem;
+    place-items: center;
+    border-radius: .5rem;
+    color: #103533;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.agenda-dagnummer:hover {
+    background: #d9f0e8;
+}
+
+.agenda-dagnummer[aria-current="date"] {
+    background: #086256;
+    color: #fff;
+}
+
+.agenda-maand-afspraak {
+    display: grid;
+    gap: .1rem;
+    margin-top: .35rem;
+    padding: .4rem .5rem;
+    border-inline-start: 3px solid #086256;
+    border-radius: .35rem;
+    background: #d9f0e8;
+    color: #103533;
+    font-size: .8rem;
+    overflow-wrap: anywhere;
+}
