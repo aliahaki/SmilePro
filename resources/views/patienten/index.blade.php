@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Dashboard | SmilePro</title>
+    <title>Patienten | SmilePro</title>
     <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
 </head>
 

@@ -14,6 +14,12 @@ Route::get('/', [HomeController::class, 'index'])
 // Dashboard van het team.
 Route::view('/dashboard', 'dashboard')
     ->name('dashboard');
+use App\Http\Controllers\AgendaController;
+
+// Homepagina van SmilePro
+Route::get('/', [HomeController::class, 'index'])->name('home');
+
+Route::view('/dashboard', 'dashboard')->name('dashboard');
 
 // Patiëntenoverzicht van het team.
 Route::get('/patienten', [PatientController::class, 'index'])
@@ -44,3 +50,5 @@ if (app()->environment('local')) {
         [PatientGegevensController::class, 'gegevens']
     )->name('patient.gegevens');
 }
+Route::get('/agenda', [AgendaController::class, 'index'])
+    ->name('agenda.index');
