@@ -19,7 +19,7 @@
                 <a href="{{ route('dashboard') }}">Dashboard</a>
                 <a href="{{ url('/agenda') }}">Agenda</a>
                 <a href="{{ route('patienten.index') }}" aria-current="page">Patiënten</a>
-                <a href="{{ url('/behandelingen') }}">Behandelingen</a>
+                <a href="{{ route('behandelingen.index') }}">Behandelingen</a>
                 <a href="{{ route('Medewerker.index') }}">Medewerker</a>
                 <a class="whitespace-nowrap px-3 py-2 rounded bg-blue-100 text-blue-700"
                     href="{{ route('facturen.index') }}"> Facturen

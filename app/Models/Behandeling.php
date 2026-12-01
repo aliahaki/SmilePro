@@ -11,4 +11,11 @@ class Behandeling extends Model
 
     public const CREATED_AT = 'DatumAangemaakt';
     public const UPDATED_AT = 'Datumgewijzigd';
+
+    public static function overzichtAanbod(): \Illuminate\Support\Collection
+    {
+        return static::query()
+            ->orderBy('Naam')
+            ->get(['Naam', 'Beschrijving', 'DuurInminuten', 'Tarief']);
+    }
 }

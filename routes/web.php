@@ -6,6 +6,7 @@ use App\Http\Controllers\FactuurController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\PatientGegevensController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\BehandelingController;
 
 // Homepagina van SmilePro.
 Route::get('/', [HomeController::class, 'index'])
@@ -52,3 +53,7 @@ if (app()->environment('local')) {
 }
 Route::get('/agenda', [AgendaController::class, 'index'])
     ->name('agenda.index');
+
+
+Route::get('/behandelingen', [BehandelingController::class, 'index'])
+    ->name('behandelingen.index');
