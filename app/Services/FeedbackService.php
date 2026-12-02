@@ -11,19 +11,6 @@ class FeedbackService
      */
     public function getAlleFeedback()
     {
-        return DB::table('feedback as f')
-            ->join('patient as p', 'p.Id', '=', 'f.PatientId')
-            ->where('f.IsActief', 1)
-            ->select(
-                'f.Id',
-                'f.Rating',
-                'f.Bericht',
-                'f.Opmerkingen',
-                'f.DatumAangemaakt',
-                'p.Voornaam',
-                'p.Achternaam'
-            )
-            ->orderBy('f.DatumAangemaakt', 'desc')
-            ->get();
+        return collect(DB::select('CALL sp_feedback_overzicht()'));
     }
 }
