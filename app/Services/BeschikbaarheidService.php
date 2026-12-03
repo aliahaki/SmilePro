@@ -11,21 +11,6 @@ class BeschikbaarheidService
      */
     public function getBeschikbaarheid()
     {
-        return DB::table('beschikbaar')
-            ->join(
-                'medewerker',
-                'beschikbaar.MedewerkerId',
-                '=',
-                'medewerker.Id'
-            )
-            ->where('beschikbaar.Isactief', 1)
-            ->select(
-                'beschikbaar.*',
-                'medewerker.Naam',
-                'medewerker.Functie'
-            )
-            ->orderBy('beschikbaar.Datum')
-            ->orderBy('beschikbaar.Starttijd')
-            ->get();
+        return collect(DB::select('CALL sp_beschikbaarheid_overzicht()'));
     }
 }
