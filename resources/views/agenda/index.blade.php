@@ -68,6 +68,15 @@
                                 {{ $nummer }}
                             </a>
 
+                        @if (count($dagAfspraken) > 0)
+                            <span class="agenda-dagteller">
+                                {{ count($dagAfspraken) }}
+                                <span class="alleen-schermlezer">
+                                {{ count($dagAfspraken) === 1 ? 'afspraak' : 'afspraken' }}
+                                </span>
+                            </span>
+                        @endif
+
                             @foreach ($dagAfspraken as $afspraak)
                                 @php
                                     $tijd = \Carbon\Carbon::parse($afspraak->StartDatumTijd)->format('H:i');

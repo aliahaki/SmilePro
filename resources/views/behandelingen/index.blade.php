@@ -16,7 +16,7 @@
             </div>
         </header>
 
-        <section class="portal-table-wrap" aria-label="Behandelingenoverzicht">
+        <section class="portal-table-wrap" aria-label="Behandelingenoverzicht" tabindex="0">
             @if ($behandelingen->isEmpty())
                 <p class="portal-empty-state">Er zijn geen behandelingen gevonden.</p>
             @else
