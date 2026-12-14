@@ -4,9 +4,9 @@ namespace App\Providers\Agenda;
 
 use App\Models\Agenda;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
-use Illuminate\Database\QueryException;
 
 class Index
 {
@@ -15,26 +15,36 @@ class Index
         $gegevens = $request->validate([
             'datum' => ['nullable', 'date_format:Y-m-d'],
         ]);
-        // Open de agenda op vandaag als de gebruiker nog geen datum heeft gekozen.
-        $datum = $gegevens['datum'] ?? now('Europe/Amsterdam')->toDateString();
+
+        // Standaard de huidige datum gebruiken.
+        $datum = $gegevens['datum']
+            ?? now('Europe/Amsterdam')->toDateString();
 
         $gekozenDag = CarbonImmutable::parse($datum)->locale('nl');
         $maandStart = $gekozenDag->startOfMonth();
         $volgendeMaand = $maandStart->addMonth();
 
         try {
+            // Gegevens voor de keuzelijsten ophalen.
+            $patienten = Agenda::patientenOphalen();
+            $medewerkers = Agenda::medewerkersOphalen();
+            $behandelingen = Agenda::behandelingenOphalen();
+
+            // Afspraken voor de geselecteerde maand ophalen.
             $afsprakenPerDag = Agenda::afsprakenPerDag(
                 $maandStart->toDateTimeString(),
-                $volgendeMaand->toDateTimeString(),
+                $volgendeMaand->toDateTimeString()
             );
         } catch (QueryException $exception) {
-            // Log de technische fout en toon de gebruiker een begrijpelijke melding.
             report($exception);
+
             abort(503, 'De agenda kon niet worden geladen.');
         }
 
         $afspraken = $afsprakenPerDag->get($datum, collect());
-        $toonLegeDagPopup = $request->boolean('dag') && $afspraken->isEmpty();
+
+        $toonLegeDagPopup = $request->boolean('dag')
+            && $afspraken->isEmpty();
 
         return view('agenda.index', compact(
             'datum',
@@ -43,6 +53,9 @@ class Index
             'afsprakenPerDag',
             'afspraken',
             'toonLegeDagPopup',
+            'patienten',
+            'medewerkers',
+            'behandelingen',
         ));
     }
-}
+}   
