@@ -316,3 +316,166 @@
         min-width: 0;
     }
 }
+
+/* Formulieren SmilePro */
+
+.formulier-container {
+    margin-bottom: 24px;
+    min-width: 0;
+}
+
+.toevoegen-knop,
+.opslaan-knop {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #087f82;
+    color: white;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.toevoegen-knop {
+    list-style: none;
+}
+
+.toevoegen-knop::-webkit-details-marker {
+    display: none;
+}
+
+.toevoegen-knop:hover,
+.opslaan-knop:hover {
+    background-color: #066568;
+}
+
+.smile-formulier {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 750px;
+    box-sizing: border-box;
+    background-color: white;
+    padding: 30px;
+    margin-top: 20px;
+    border: 1px solid #dce7ea;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.smile-formulier h2 {
+    margin: 0;
+    color: #173c48;
+    font-size: 24px;
+}
+
+.formulier-veld {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.formulier-veld label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #264653;
+}
+
+.formulier-veld input,
+.formulier-veld select,
+.formulier-veld textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 13px;
+    font: inherit;
+    border: 1px solid #ccdce0;
+    border-radius: 9px;
+    background-color: #fff;
+    color: #173c48;
+}
+
+.formulier-veld textarea {
+    resize: vertical;
+}
+
+.formulier-veld input:focus,
+.formulier-veld select:focus,
+.formulier-veld textarea:focus {
+    outline: 2px solid #087f82;
+    outline-offset: 2px;
+}
+
+.formulier-rij {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.formulier-acties {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+}
+
+.annuleren-knop {
+    padding: 13px 22px;
+    background-color: #edf3f5;
+    color: #264653;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    text-align: center;
+}
+
+.formulier-fout {
+    color: #b42318;
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.formulier-succes {
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* Mobiele apparaten */
+
+@media (max-width: 650px) {
+    .smile-formulier {
+        padding: 18px;
+        gap: 16px;
+    }
+
+    .formulier-rij {
+        grid-template-columns: 1fr;
+    }
+
+    .formulier-acties {
+        flex-direction: column-reverse;
+    }
+
+    .toevoegen-knop,
+    .opslaan-knop,
+    .annuleren-knop {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .smile-formulier h2 {
+        font-size: 20px;
+    }
+}

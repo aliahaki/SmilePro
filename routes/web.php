@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -76,3 +75,9 @@ Route::post('/afspraakbevestiging/{id}/verzend', [AfspraakbevestigingController:
 // Feedbackoverzicht.
 Route::get('/feedback', [FeedbackController::class, 'index'])
     ->name('feedback.index');
+
+Route::get('/behandelingen', [BehandelingController::class, 'index'])
+    ->name('behandelingen.index');
+
+Route::post('/behandelingen', [BehandelingController::class, 'store'])
+    ->name('behandelingen.store');
