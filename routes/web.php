@@ -39,6 +39,10 @@ Route::get('/facturen', [FactuurController::class, 'index'])
 Route::get('/medewerkers', [MedewerkerController::class, 'index'])
     ->name('Medewerker.index');
 
+Route::get('/medewerkers', [MedewerkerController::class, 'create'])
+    ->name('Medewerker.create');
+
+
 // Patiëntportaal.
 if (app()->environment('local')) {
     Route::get('/patient/dashboard', [PatientGegevensController::class, 'dashboard'])
