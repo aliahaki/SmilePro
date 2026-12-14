@@ -6,6 +6,11 @@
     <style>
         .medewerkers-overzicht { min-width: 0; color: #1f2937; }
         .medewerkers-overzicht h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 24px; }
+        .medewerkers-overzicht header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+        .medewerkers-overzicht header h1 { margin: 0; }
+        .medewerkers-overzicht .toevoegen-knop { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 18px; border-radius: 8px; background: #2bb795; color: white; font-size: 14px; font-weight: 600; }
+        .medewerkers-overzicht .toevoegen-knop:hover { background: #159b7c; }
+        .medewerkers-overzicht .succes-melding { padding: 16px; margin-bottom: 20px; border: 1px solid #9edac9; border-radius: 8px; background: #e4f7f1; color: #11664f; }
         .medewerkers-overzicht .medewerkers-tabel { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; overflow-x: auto; }
         .medewerkers-overzicht table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
         .medewerkers-overzicht th { background: #f3f4f6; color: #4b5563; font-weight: 600; }
@@ -41,7 +46,12 @@
     <section class="medewerkers-overzicht">
         <header>
             <h1>Medewerkers overzicht</h1>
+            <a class="toevoegen-knop" href="{{ route('Medewerker.create') }}">Medewerker toevoegen</a>
         </header>
+
+        @if (session('success'))
+            <div class="succes-melding" role="status">{{ session('success') }}</div>
+        @endif
 
         <div class="medewerkers-tabel">
             <table aria-label="Geregistreerde medewerkers">

@@ -1,17 +1,17 @@
 
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AfspraakbevestigingController;
+use App\Http\Controllers\AgendaController;
+use App\Http\Controllers\BehandelingController;
+use App\Http\Controllers\BeschikbaarheidController;
+use App\Http\Controllers\FactuurController;
+use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MedewerkerController;
-use App\Http\Controllers\FactuurController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\PatientGegevensController;
-use App\Http\Controllers\BehandelingController;
-use App\Http\Controllers\AgendaController;
-use App\Http\Controllers\BeschikbaarheidController;
-use App\Http\Controllers\AfspraakbevestigingController;
-use App\Http\Controllers\FeedbackController;
+use Illuminate\Support\Facades\Route;
 
 // Homepagina van SmilePro.
 Route::get('/', [HomeController::class, 'index'])
@@ -39,9 +39,11 @@ Route::get('/facturen', [FactuurController::class, 'index'])
 Route::get('/medewerkers', [MedewerkerController::class, 'index'])
     ->name('Medewerker.index');
 
-Route::get('/medewerkers', [MedewerkerController::class, 'create'])
+Route::get('/medewerkers/toevoegen', [MedewerkerController::class, 'create'])
     ->name('Medewerker.create');
 
+Route::post('/medewerkers', [MedewerkerController::class, 'store'])
+    ->name('Medewerker.store');
 
 // Patiëntportaal.
 if (app()->environment('local')) {

@@ -2,29 +2,26 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\Medewerker\Index;
 use App\Services\Medewerker\Create;
-
-
+use App\Services\Medewerker\Index;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class MedewerkerController extends Controller
 {
-    //index 
-
-    public function index()
+    public function index(Index $index): View
     {
-        $index = new Index;
-
-        return $index->Index();
-    }
-    
-    public function create()
-    {
-        $create = new create;
-
-        return $create->Create();
+        return $index->index();
     }
 
-    
+    public function create(Create $create): View
+    {
+        return $create->create();
+    }
+
+    public function store(Request $request, Create $create): RedirectResponse
+    {
+        return $create->store($request);
+    }
 }
