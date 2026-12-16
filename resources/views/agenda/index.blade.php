@@ -21,7 +21,146 @@
             </div>
         </header>
 
+        @if (session('succes'))
+    <div class="formulier-succes" role="status">
+        {{ session('succes') }}
+    </div>
+@endif
+
+<details class="formulier-container"
+    @if ($errors->any()) open @endif>
+
+    <summary class="toevoegen-knop">
+        + Afspraak maken
+    </summary>
+
+    <form method="POST"
+          action="{{ route('agenda.store') }}"
+          class="smile-formulier">
+
+        @csrf
+
+        <h2>Afspraak maken</h2>
+
+        @error('algemeen')
+            <p class="formulier-fout">{{ $message }}</p>
+        @enderror
+
+        <div class="formulier-veld">
+            <label for="patient">Patiënt</label>
+
+            <select id="patient" name="patient" required>
+                <option value="">Selecteer een patiënt</option>
+
+                @foreach ($patienten as $patient)
+                    <option value="{{ $patient->Id }}"
+                        @selected(old('patient') == $patient->Id)>
+
+                        {{ $patient->Voornaam }}
+                        {{ $patient->Achternaam }}
+
+                    </option>
+                @endforeach
+            </select>
+
+            @error('patient')
+                <span class="formulier-fout">{{ $message }}</span>
+            @enderror
+        </div>
+
+        <div class="formulier-veld">
+            <label for="medewerker">Medewerker</label>
+
+            <select id="medewerker" name="medewerker" required>
+                <option value="">Selecteer een medewerker</option>
+
+                @foreach ($medewerkers as $medewerker)
+                    <option value="{{ $medewerker->Id }}"
+                        @selected(old('medewerker') == $medewerker->Id)>
+
+                        {{ $medewerker->Naam }}
+                        ({{ $medewerker->Functie }})
+
+                    </option>
+                @endforeach
+            </select>
+
+            @error('medewerker')
+                <span class="formulier-fout">{{ $message }}</span>
+            @enderror
+        </div>
+
+        <div class="formulier-veld">
+            <label for="behandeling">Behandeling</label>
+
+            <select id="behandeling" name="behandeling" required>
+                <option value="">Selecteer een behandeling</option>
+
+                @foreach ($behandelingen as $behandeling)
+                    <option value="{{ $behandeling->Id }}"
+                        @selected(old('behandeling') == $behandeling->Id)>
+
+                        {{ $behandeling->Naam }}
+                        ({{ $behandeling->DuurInminuten }} minuten)
+
+                    </option>
+                @endforeach
+            </select>
+
+            @error('behandeling')
+                <span class="formulier-fout">{{ $message }}</span>
+            @enderror
+        </div>
+
+        <div class="formulier-rij">
+
+            <div class="formulier-veld">
+                <label for="afspraak-datum">Datum</label>
+
+                <input type="date"
+                       id="afspraak-datum"
+                       name="datum"
+                       min="{{ now('Europe/Amsterdam')->toDateString() }}"
+                       value="{{ old('datum', $datum) }}"
+                       required>
+
+                @error('datum')
+                    <span class="formulier-fout">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <div class="formulier-veld">
+                <label for="begintijd">Begintijd</label>
+
+                <input type="time"
+                       id="begintijd"
+                       name="begintijd"
+                       value="{{ old('begintijd') }}"
+                       required>
+
+                @error('begintijd')
+                    <span class="formulier-fout">{{ $message }}</span>
+                @enderror
+            </div>
+
+        </div>
+
+        <div class="formulier-acties">
+            <a href="{{ route('agenda.index', ['datum' => $datum]) }}"
+               class="annuleren-knop">
+                Annuleren
+            </a>
+
+            <button type="submit" class="opslaan-knop">
+                Opslaan
+            </button>
+        </div>
+
+    </form>
+</details>
+
         <section class="agenda-panel" aria-labelledby="agenda-maandtitel">
+
             <div class="agenda-toolbar">
                 <nav class="agenda-month-navigation" aria-label="Maandnavigatie">
                     <a href="{{ route('agenda.index', ['datum' => $vorigeMaand->toDateString()]) }}"
